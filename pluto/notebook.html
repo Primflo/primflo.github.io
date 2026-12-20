@@ -177,7 +177,6 @@
             wallpaper.style.transform = 'scale(' + zoom + ')';
         }
         document.querySelector('.t-wallpaper').addEventListener('wheel', event => {
-            if (event.target.closest('.zoom-controls')) return;
             event.preventDefault();
             setZoom(zoom + (event.deltaY < 0 ? 0.15 : -0.15));
         }, { passive: false });
