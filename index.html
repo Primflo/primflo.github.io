@@ -13,9 +13,19 @@
 <header class="topbar">
  <a class="brand" href="#home"><span class="brand-icon">P</span><span>PRIMFLO<small>PERSONAL INTELLIGENCE SYSTEM</small></span></a>
  <div class="system-state"><i></i><span>ULTRON CORE</span><b>ONLINE</b></div>
- <button class="logout" id="logoutBtn">DISCONNECT ↗</button>
+ <div class="top-actions"><button class="mode-toggle" id="visionToggle" type="button">VISION MODE ↗</button><button class="logout" id="logoutBtn">DISCONNECT ↗</button></div>
 </header>
 <main id="home">
+ <section class="vision-hud" id="visionHud" aria-label="OpenUltron vision interface">
+  <div class="vision-backdrop"></div><div class="vision-wave wave-one"></div><div class="vision-wave wave-two"></div>
+  <div class="vision-head"><div class="vision-brand"><strong>U·L·T·R·O·N</strong><small>NEURAL INTERFACE · ONLINE</small><small>PRIMFLO // PERSONAL MAINFRAME</small></div><div class="vision-meta"><span id="visionClock">--:--</span><small>LOCAL SYSTEM TIME</small></div><div class="vision-tools"><span>◉</span><span>⌁</span><span>×</span></div></div>
+  <div class="vision-layout">
+   <aside class="vision-transcript"><div class="vision-card-title">TRANSCRIPT <span>LIVE</span></div><p id="visionTranscript">System ready. Enter a command below to interact with the portfolio interface.</p><div class="transcript-hint">TYPE A COMMAND OR USE THE QUICK ACTIONS</div></aside>
+   <div class="vision-core"><div class="vision-rings"><i></i><i></i><i></i></div><div class="vision-particles"></div><img src="https://raw.githubusercontent.com/codeWithNitish01/OpenUltron/main/src/ultron/widget_orb/idle.webp" alt="Animated neural processor core"><div class="vision-core-status"><i></i> STANDBY</div><button class="vision-vision-btn" id="visionPulse" type="button">◎ VISION MODE</button></div>
+   <aside class="vision-system"><div class="vision-card-title">SYSTEM <span>LIVE</span></div><div class="vision-stat"><span>CPU</span><b>42%</b><i><em style="width:42%"></em></i></div><div class="vision-stat"><span>RAM</span><b>6.2 / 16 GB</b><i><em style="width:39%"></em></i></div><div class="vision-stat"><span>INTERFACE</span><b>READY</b><i><em style="width:86%"></em></i></div><div class="vision-health"><strong>98%</strong><span>SYSTEM<br>HEALTH</span></div><div class="vision-model"><small>ACTIVE MODULES</small><b>PORTFOLIO HUD</b><b>PLUTO WORKSPACE</b><b>WHALE ACCESS PORTAL</b></div></aside>
+  </div>
+  <div class="vision-bottom"><div class="vision-now"><span>NOW</span><b id="visionState">STANDBY</b></div><form id="visionCommandForm"><span class="vision-mic">⌁</span><input id="visionCommandInput" autocomplete="off" spellcheck="false" placeholder="Type a command..." aria-label="Vision mode command"><button type="submit">➤</button></form><div class="vision-links"><a href="pluto/">PLUTO ↗</a><a href="whale/">PORTAL ↗</a><button id="classicMode" type="button">CLASSIC HUD</button></div></div>
+ </section>
  <div class="topline"><span>NEURAL INTERFACE <b>/</b> MAINFRAME</span><span id="clock">--:--:--</span></div>
  <section class="stage">
   <aside class="side left">
