@@ -1,61 +1,45 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050b12">
-<title>PRIMFLO // J.A.R.V.I.S. Interface</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070708">
+<title>PRIMFLO // ULTRON HUD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="scanlines"></div><div class="grid-bg"></div>
+<div class="ambient"></div><div class="scanlines"></div>
 <header class="topbar">
-  <a class="brand" href="#top"><span class="brand-mark">P</span><span>PRIMFLO <small>PERSONAL SYSTEMS</small></span></a>
-  <div class="top-status"><i></i> J.A.R.V.I.S. ONLINE <span> // SESSION VERIFIED</span></div>
-  <button id="logoutBtn" class="logout">LOG OUT ↗</button>
+ <a class="brand" href="#home"><span class="brand-icon">P</span><span>PRIMFLO<small>PERSONAL INTELLIGENCE SYSTEM</small></span></a>
+ <div class="system-state"><i></i><span>ULTRON CORE</span><b>ONLINE</b></div>
+ <button class="logout" id="logoutBtn">DISCONNECT ↗</button>
 </header>
-<main id="top">
-<section class="hero">
- <div class="hero-copy">
-  <p class="eyebrow">PERSONAL INTERFACE / BUILD 26.12</p>
-  <h1>GOOD EVENING,<br><span>PRIMFLO.</span></h1>
-  <p class="lead">Observe. Analyze. Experiment. Build.</p>
-  <p class="intro">An independent workspace for systems thinking, market research, code experiments and ideas in progress.</p>
-  <div class="hero-actions"><a href="#console" class="primary-btn">OPEN COMMAND CONSOLE <b>↘</b></a><a href="pluto/" class="text-btn">ACCESS PLUTO ↗</a></div>
- </div>
- <div class="reactor-wrap">
-  <div class="reactor-label label-top">CORE SYSTEM / P-01</div>
-  <div class="reactor"><div class="reactor-ring ring-a"></div><div class="reactor-ring ring-b"></div><div class="reactor-core">P<span>01</span></div></div>
-  <div class="reactor-label label-bottom">POWER CORE // STABLE</div>
- </div>
-</section>
-<section class="system-strip">
- <div><small>CORE STATUS</small><strong><i></i> OPERATIONAL</strong></div>
- <div><small>ACTIVE MODULES</small><strong>04 / 04</strong></div>
- <div><small>LOCATION NODE</small><strong>KHULNA, BD</strong></div>
- <div><small>LOCAL TIME</small><strong id="clock">--:--:--</strong></div>
-</section>
-<section class="dashboard">
- <div class="section-heading"><span>01 / SYSTEM MODULES</span><small>SELECT A MODULE TO INSPECT</small></div>
- <div class="module-grid">
-  <article class="module"><div class="module-head"><span>MODULE_01</span><b>01</b></div><div class="module-icon">⌘</div><h2>BUILD LAB</h2><p>Python research, ORB backtesting, automation and web experiments.</p><div class="module-foot"><span>STATUS: IN DEVELOPMENT</span><span>↗</span></div></article>
-  <article class="module"><div class="module-head"><span>MODULE_02</span><b>02</b></div><div class="module-icon">◉</div><h2>MARKET RESEARCH</h2><p>Market structure, auction theory, order flow and session-based analysis.</p><div class="module-foot"><span>STATUS: RESEARCH</span><span>↗</span></div></article>
-  <article class="module"><div class="module-head"><span>MODULE_03</span><b>03</b></div><div class="module-icon">⌁</div><h2>LINUX SYSTEMS</h2><p>Ubuntu, terminal workflows, software configuration and troubleshooting.</p><div class="module-foot"><span>STATUS: ACTIVE</span><span>↗</span></div></article>
-  <article class="module pluto-module" onclick="location.href='pluto/'"><div class="module-head"><span>MODULE_04</span><b>04</b></div><div class="module-icon">◐</div><h2>PLUTO</h2><p>A separate private space. Open its dedicated access portal.</p><div class="module-foot"><span>STATUS: LOCKED PORTAL</span><span>↗</span></div></article>
- </div>
-</section>
-<section class="console-section" id="console">
- <div class="section-heading"><span>02 / COMMAND LINE</span><small>INTERACTIVE INTERFACE // TYPE HELP</small></div>
- <div class="terminal">
-  <div class="terminal-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>primflo@jarvis: ~</span><span class="terminal-live">● CONNECTED</span></div>
-  <div class="terminal-output" id="terminalOutput"><p class="sys-line">J.A.R.V.I.S. interface initialized.</p><p>Type <b>help</b> to list available commands.</p></div>
-  <form id="terminalForm" class="terminal-input"><label for="commandInput">primflo@jarvis:~$</label><input id="commandInput" autocomplete="off" spellcheck="false" placeholder="enter command..." aria-label="Terminal command"><button type="submit">EXECUTE ↵</button></form>
- </div>
- <div class="command-hints"><span>AVAILABLE:</span><button data-command="help">help</button><button data-command="about">about</button><button data-command="projects">projects</button><button data-command="research">research</button><button data-command="pluto">pluto</button><button data-command="clear">clear</button></div>
-</section>
-<footer><span>PRIMFLO // PERSONAL SYSTEMS INTERFACE</span><span>BUILT TO EXPLORE WHAT'S POSSIBLE <b>✳</b></span></footer>
+<main id="home">
+ <div class="topline"><span>NEURAL INTERFACE <b>/</b> MAINFRAME</span><span id="clock">--:--:--</span></div>
+ <section class="stage">
+  <aside class="side left">
+   <article class="panel identity"><div class="panel-title">OPERATOR PROFILE <span>01</span></div><div class="operator"><div class="operator-mark">P</div><div><strong>PRIMFLO</strong><small>PRIMARY OPERATOR</small></div></div><div class="data-row"><span>ACCESS LEVEL</span><b>ROOT / OWNER</b></div><div class="data-row"><span>SESSION</span><b class="green">VERIFIED</b></div><div class="data-row"><span>NODE</span><b>KHULNA, BD</b></div></article>
+   <article class="panel"><div class="panel-title">SYSTEM DIAGNOSTICS <span>02</span></div><div class="metric"><div><span>CORE STATUS</span><b class="green">NOMINAL</b></div><div class="meter"><i style="width:92%"></i></div></div><div class="metric"><div><span>INTERFACE</span><b>READY</b></div><div class="meter"><i style="width:78%"></i></div></div><div class="metric"><div><span>MODULE LINK</span><b>STABLE</b></div><div class="meter"><i style="width:86%"></i></div></div></article>
+  </aside>
+  <div class="core-area">
+   <div class="core-heading"><span>NEURAL PROCESSOR</span><span class="core-id">NPU // 001</span></div>
+   <div class="orb-frame"><div class="orb-halo halo-one"></div><div class="orb-halo halo-two"></div><div class="orb-cross cross-a"></div><div class="orb-cross cross-b"></div>
+    <img id="neuralOrb" src="https://raw.githubusercontent.com/codeWithNitish01/OpenUltron/main/src/ultron/widget_orb/idle.webp" alt="OpenUltron neural orb in idle state">
+    <div class="orb-caption"><i></i><span id="orbState">NEURAL CORE / IDLE</span></div>
+   </div>
+   <div class="core-foot"><span>PARTICLE FIELD <b>ACTIVE</b></span><span>NEURAL LINK <b>STANDBY</b></span></div>
+  </div>
+  <aside class="side right">
+   <article class="panel"><div class="panel-title">ACTIVITY MONITOR <span>03</span></div><div class="activity"><i></i><div><b>Interface initialized</b><small>MAINFRAME // READY</small></div><time>NOW</time></div><div class="activity"><i></i><div><b>Operator authenticated</b><small>ACCESS CONTROL</small></div><time>OK</time></div><div class="activity"><i></i><div><b>Pluto module available</b><small>LOCAL MODULE</small></div><time>READY</time></div></article>
+   <article class="panel module-panel"><div class="panel-title">QUICK ACCESS <span>04</span></div><a href="#terminal" class="module-link"><span class="module-symbol">⌘</span><span><b>COMMAND TERMINAL</b><small>INTERACTIVE CONSOLE</small></span><em>↘</em></a><a href="pluto/" class="module-link"><span class="module-symbol">◉</span><span><b>PLUTO</b><small>PRIVATE WORKSPACE</small></span><em>↗</em></a><a href="whale/" class="module-link"><span class="module-symbol">◌</span><span><b>ACCESS PORTAL</b><small>WHALE LOGIN</small></span><em>↗</em></a></article>
+  </aside>
+ </section>
+ <section class="bottom-grid">
+  <article class="panel terminal-panel" id="terminal"><div class="panel-title">COMMAND INTERFACE <span>TTY / 01</span></div><div class="terminal-output" id="terminalOutput"><p class="muted">ULTRON HUD // PORTFOLIO INTERFACE READY</p><p>Type <b>help</b> to inspect available commands.</p></div><form id="terminalForm"><label>primflo@ultron:~$</label><input id="commandInput" autocomplete="off" spellcheck="false" placeholder="enter command..." aria-label="Terminal command"><button>RUN ↵</button></form><div class="command-shortcuts"><button data-command="help">HELP</button><button data-command="about">ABOUT</button><button data-command="projects">PROJECTS</button><button data-command="pluto">PLUTO</button><button data-command="clear">CLEAR</button></div></article>
+  <article class="panel focus-panel"><div class="panel-title">CURRENT DIRECTIVES <span>05</span></div><div class="directive"><small>01 / BUILD</small><b>CODE & EXPERIMENT</b><p>Build lab, Python projects and interface experiments.</p></div><div class="directive"><small>02 / RESEARCH</small><b>MARKET STRUCTURE</b><p>Auction theory, order flow and systematic testing.</p></div><div class="directive"><small>03 / EXPLORE</small><b>LINUX SYSTEMS</b><p>Tools, workflows and independent technical learning.</p></div></article>
+ </section>
+ <footer><span>PRIMFLO // OPENULTRON HUD COMPONENTS</span><span>APACHE-2.0 ATTRIBUTION IN REPOSITORY <b>●</b></span></footer>
 </main>
 <script src="jarvis.js"></script>
 </body></html>
