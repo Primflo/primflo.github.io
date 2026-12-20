@@ -29,7 +29,7 @@
  function setVisionMode(on){document.body.classList.toggle('vision-mode',on);if(visionToggle)visionToggle.textContent=on?'CLASSIC HUD ↗':'VISION MODE ↗';}
  if(visionToggle)visionToggle.addEventListener('click',()=>setVisionMode(!document.body.classList.contains('vision-mode')));
  if(classicMode)classicMode.addEventListener('click',()=>setVisionMode(false));
- function visionReply(message,mode){if(transcript)transcript.textContent=message;if(visionState)visionState.textContent=mode||'PROCESSING';if(visionOrb){visionOrb.src=base+(states[mode==='PROCESSING'?'thinking':'idle']);}if(mode==='PROCESSING')window.setTimeout(()=>{if(visionState)visionState.textContent='STANDBY';if(visionOrb)visionOrb.src=base+states.idle;},900);}
+ function visionReply(message,mode){if(transcript)transcript.textContent=message;if(visionState)visionState.textContent=mode||'PROCESSING';if(mode==='PROCESSING')window.setTimeout(()=>{if(visionState)visionState.textContent='STANDBY';},900);}
  if(visionForm)visionForm.addEventListener('submit',e=>{
   e.preventDefault();const cmd=(visionInput.value||'').trim().toLowerCase();if(!cmd)return;
   if(cmd==='clear'){visionReply('Transcript cleared. System ready.','STANDBY');}
