@@ -412,3 +412,58 @@ span { color: #b74b4b; }
 @media (max-width: 600px) {
     .eye-still { width: min(100%, calc(85vw * 432 / 716)); border-radius: 0.9rem; }
 }
+
+
+/* Second visual study — show the complete image on desktop */
+.eye-extra-panel {
+    width: min(100%, 1160px);
+    margin: 5rem auto 0;
+    padding: 2rem;
+    border: 1px solid rgba(183, 75, 75, 0.42);
+    border-radius: 1.4rem;
+    background: #090909;
+    box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.35), 0 0 2.5rem rgba(183, 75, 75, 0.07);
+}
+.eye-extra-heading {
+    margin-bottom: 1.8rem;
+}
+.eye-extra-heading h3 {
+    margin-top: 0.8rem;
+    color: #fff;
+    font-size: clamp(2.4rem, 3.5vw, 3.6rem);
+    line-height: 1.15;
+}
+.eye-extra-heading h3 span {
+    color: #b74b4b;
+}
+.eye-extra-image {
+    width: 100%;
+    min-height: 20rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #050505;
+    border-radius: 0.8rem;
+}
+.eye-extra-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    object-position: center;
+}
+@media (max-width: 600px) {
+    .eye-extra-panel {
+        margin-top: 3.5rem;
+        padding: 1.2rem;
+        border-radius: 0.9rem;
+    }
+    .eye-extra-image {
+        min-height: 12rem;
+    }
+    .eye-extra-image img {
+        max-height: 65vh;
+    }
+}
