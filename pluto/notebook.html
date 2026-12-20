@@ -299,6 +299,16 @@
             sessionStorage.removeItem('isPlutoLoggedIn');
             window.location.href = 'whale/';
         }
+
+        // Leaving Pluto ends the login session, including browser back/forward navigation.
+        window.addEventListener('pagehide', () => {
+            sessionStorage.removeItem('isPlutoLoggedIn');
+        });
+        window.addEventListener('pageshow', () => {
+            if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') {
+                window.location.replace('whale/');
+            }
+        });
         document.getElementById('addNoteBtn').addEventListener('click', addNote);
         document.getElementById('deleteAllBtn').addEventListener('click', deleteAllNotes);
         document.getElementById('logoutBtn').addEventListener('click', event => {
