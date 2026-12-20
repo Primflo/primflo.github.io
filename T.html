@@ -60,6 +60,75 @@
         <img src="assets/video/Screenshot%20From%202026-12-20%2022-18-28.png" alt="Full-screen wallpaper image">
     </main>
 
+    <div class="zoom-controls" aria-label="Wallpaper zoom controls">
+        <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+        <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+    </div>
+    <div class="music-status" id="musicStatus" aria-live="polite">MUSIC PAUSED</div>
+    <iframe id="musicPlayer" title="Background music" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px;bottom:-10px;border:0" src="https://www.youtube.com/embed/QmoPUx1qkOY?enablejsapi=1&autoplay=0&playsinline=1"></iframe>
+
+    <script>
+        const wallpaper = document.querySelector('.wallpaper-page img');
+        let zoom = 1;
+        const setZoom = (next) => {
+            zoom = Math.min(3, Math.max(1, next));
+            wallpaper.style.transform = 'scale(' + zoom + ')';
+        };
+        document.getElementById('zoomIn').addEventListener('click', () => setZoom(zoom + 0.2));
+        document.getElementById('zoomOut').addEventListener('click', () => setZoom(zoom - 0.2));
+
+        const playerFrame = document.getElementById('musicPlayer');
+        const primControl = document.getElementById('primControl');
+        const musicStatus = document.getElementById('musicStatus');
+        let musicPlaying = false;
+        let clickTimer;
+        let playerReady = false;
+        let pendingPlay = false;
+        let statusTimer;
+
+        function showMusicStatus(message) {
+            musicStatus.textContent = message;
+            musicStatus.classList.add('visible');
+            clearTimeout(statusTimer);
+            statusTimer = setTimeout(() => musicStatus.classList.remove('visible'), 1600);
+        }
+        function sendPlayerCommand(command) {
+            playerFrame.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}), '*');
+        }
+        const ytApi = document.createElement('script');
+        ytApi.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(ytApi);
+        window.onYouTubeIframeAPIReady = function () {
+            new YT.Player('musicPlayer', {
+                events: { onReady: () => {
+                    playerReady = true;
+                    if (pendingPlay) { sendPlayerCommand('playVideo'); pendingPlay = false; }
+                }}
+            });
+        };
+        function toggleMusic() {
+            musicPlaying = !musicPlaying;
+            if (musicPlaying) {
+                if (playerReady) sendPlayerCommand('playVideo');
+                else pendingPlay = true;
+                showMusicStatus('MUSIC PLAYING');
+            } else {
+                pendingPlay = false;
+                if (playerReady) sendPlayerCommand('pauseVideo');
+                showMusicStatus('MUSIC PAUSED');
+            }
+        }
+        primControl.addEventListener('click', (event) => {
+            event.preventDefault();
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(toggleMusic, 260);
+        });
+        primControl.addEventListener('dblclick', (event) => {
+            event.preventDefault();
+            clearTimeout(clickTimer);
+            window.location.href = 'index.html';
+        });
+
     <script>
         if (sessionStorage.getItem('isLoggedIn') !== 'true') {
             window.location.href = 'whale/';
