@@ -1,293 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <title>PRIMFLO — Observe · Analyze · Experiment · Build</title>
-    <style>
-        .loading-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000000;
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.5s ease;
-        }
-        .loading-screen.hide {
-            opacity: 0;
-            pointer-events: none;
-        }
-        .loader {
-            text-align: center;
-        }
-        .loader .whale-icon {
-            font-size: 4rem;
-            animation: floatLoader 1.5s ease-in-out infinite;
-        }
-        @keyframes floatLoader {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-        }
-        .loader p {
-            color: #3aa8ff;
-            margin-top: 20px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
-            letter-spacing: 2px;
-        }
-        .main-content {
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-        .main-content.visible {
-            opacity: 1;
-        }
-        .running-cat {
-            display: none !important;
-        }
-        body {
-            background: #000000;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b12">
+<title>PRIMFLO // J.A.R.V.I.S. Interface</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="loading-screen" id="loadingScreen">
-    <div class="loader">
-        <div class="whale-icon">🐋</div>
-        <p>Verifying Access...</p>
-    </div>
-</div>
-
-<div class="main-content" id="mainContent">
-    <header>
-        <a href="index.html" class="logo">Prim</a>
-        <nav>
-            <a href="index.html" class="active">Home</a>
-            <a href="#build-lab">Build Lab</a>
-            <a href="#research-desk">Research Desk</a>
-            <a href="#eye-observation">Observation</a>
-            <a href="skills.html">Skills</a>
-            <a href="contact.html">Contact</a>
-            <a href="pluto.html">Pluto</a>
-            <a href="admin.html" id="adminLink" style="display: none;">Admin</a>
-            <a href="#" id="logoutBtn">Logout</a>
-        </nav>
-        <div class="hamburger" style="display: none; font-size: 30px; cursor: pointer;">☰</div>
-    </header>
-
-    <section class="home prim-hero">
-        <div class="prim-hero-copy">
-            <div class="prim-eyebrow"><span class="status-dot"></span> INDEPENDENT MIND · ALWAYS LEARNING</div>
-            <p class="prim-index">PORTFOLIO / 001 — PRIMFLO</p>
-            <h1>Curiosity<br>becomes <span>creation.</span></h1>
-            <p class="prim-intro">I observe systems, question how they work, experiment with ideas, and build things to understand them better.</p>
-            <div class="prim-process"><span>OBSERVE</span><i>→</i><span>ANALYZE</span><i>→</i><span>EXPERIMENT</span><i>→</i><span>BUILD</span></div>
-            <div class="prim-actions">
-                <a class="prim-button prim-button-main" href="#build-lab">Explore my work <span>↗</span></a>
-                <a class="prim-text-link" href="contact.html">Get in touch</a>
-            </div>
-        </div>
-        <div class="prim-portrait-wrap">
-            <div class="prim-portrait-frame"><img src="main.jpg" alt="Prim portrait"></div>
-            <div class="prim-portrait-note"><span>FIG. 01</span><span>THE OBSERVER / THE ARCHITECT</span></div>
-            <div class="prim-coordinate">PRIMFLO<br>KHULNA · BD</div>
-        </div>
-    </section>
-
-    <section class="prim-manifesto" aria-label="Portfolio introduction">
-        <div class="prim-section-label">01 / THE APPROACH</div>
-        <div class="prim-manifesto-copy">
-            <h2>Not here to look busy.<br><span>Here to understand.</span></h2>
-            <p>This is a living record of experiments, technical interests, questions, and things I make while learning. I value clear thinking over noise, useful work over labels, and progress through curiosity.</p>
-        </div>
-    </section>
-
-    <section class="prim-work-section" id="build-lab">
-        <div class="prim-section-head"><div><span class="prim-section-label">02 / BUILD LAB</span><h2>Things in motion<span>.</span></h2></div><p>Experiments that turn ideas into working systems.</p></div>
-        <div class="prim-project-grid">
-            <article class="prim-project-card prim-project-feature">
-                <div class="prim-card-top"><span>PROJECT / 001</span><span>PYTHON · DATA</span></div>
-                <div class="prim-project-symbol">⌘</div>
-                <h3>ORB Backtesting Lab</h3>
-                <p>A Python research project exploring opening-range breakout rules, session timing, retests, and historical market data.</p>
-                <div class="prim-tags"><span>Python</span><span>Backtesting</span><span>Market data</span></div>
-                <span class="prim-card-status">IN DEVELOPMENT</span>
-            </article>
-            <article class="prim-project-card">
-                <div class="prim-card-top"><span>PROJECT / 002</span><span>WEB · INTERACTION</span></div>
-                <div class="prim-project-symbol">◉</div>
-                <h3>Visual Observation</h3>
-                <p>An ongoing visual experiment with eye movement, looping video, image studies, and perception.</p>
-                <div class="prim-tags"><span>HTML</span><span>CSS</span><span>Motion</span></div>
-                <a class="prim-card-link" href="#eye-observation">View the study ↗</a>
-            </article>
-            <article class="prim-project-card">
-                <div class="prim-card-top"><span>PROJECT / 003</span><span>LINUX · SYSTEMS</span></div>
-                <div class="prim-project-symbol">⌁</div>
-                <h3>Linux Workbench</h3>
-                <p>Learning by configuring a Linux desktop, exploring tools, troubleshooting software, and understanding the system underneath.</p>
-                <div class="prim-tags"><span>Ubuntu</span><span>Terminal</span><span>Systems</span></div>
-                <span class="prim-card-status">ONGOING EXPLORATION</span>
-            </article>
-        </div>
-    </section>
-
-    <section class="prim-research-section" id="research-desk">
-        <div class="prim-section-head"><div><span class="prim-section-label">03 / RESEARCH DESK</span><h2>Questions worth exploring<span>.</span></h2></div><p>Learning paths, not claims of mastery.</p></div>
-        <div class="prim-research-grid">
-            <article><span class="prim-research-no">A / 01</span><h3>Markets &amp; auction theory</h3><p>Studying market structure, order flow, volume, and session-based trading ideas through research and testing.</p><span class="prim-research-state">STUDYING</span></article>
-            <article><span class="prim-research-no">A / 02</span><h3>Code &amp; automation</h3><p>Using Python and web technologies to turn questions into small tools, experiments, and repeatable workflows.</p><span class="prim-research-state">BUILDING</span></article>
-            <article><span class="prim-research-no">A / 03</span><h3>Systems &amp; technology</h3><p>Exploring Linux, software, and the logic behind the tools I use every day.</p><span class="prim-research-state">EXPLORING</span></article>
-        </div>
-    </section>
-
-    <section class="eye-observation" id="eye-observation" aria-labelledby="eye-observation-title">
-        <div class="eye-observation-inner">
-            <div class="eye-observation-heading">
-                <span class="eye-kicker">OBSERVATION / 001</span>
-                <h2 id="eye-observation-title">A closer look<span>.</span></h2>
-                <p>An experiment in attention, perception, and detail.</p>
-            </div>
-            <div class="eye-frame">
-                <video
-                    class="eye-loop"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="auto"
-                    aria-label="Looping close-up video of eyes blinking and moving naturally"
-                >
-                    <source src="assets/video/eye-loop.mp4" type="video/mp4">
-                    Your browser does not support HTML video.
-                </video>
-            </div>
-            <div class="eye-caption">
-                <span>LIVE STUDY</span>
-                <span>BLINK / GAZE / PERCEPTION</span>
-            </div>
-            <div class="eye-still">
-                <span class="eye-still-label">STILL STUDY / ORIGINAL IMAGE</span>
-                <img src="assets/video/WhatsApp%20Image%202026-12-20%20at%209.30.26%20PM.jpeg" alt="Original rotated eye photograph showing both eyes">
-            </div>
-
-
-        </div>
-    </section>
-
-    <div id="imageModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <img src="main.jpg" alt="Prim">
-        </div>
-    </div>
-</div>
-
-<script>
-(function() {
-    const loadingScreen = document.getElementById('loadingScreen');
-    const mainContent = document.getElementById('mainContent');
-    
-    // Check if logged in
-    if (sessionStorage.getItem('isLoggedIn') !== 'true') {
-        window.location.href = 'whale/';
-        return;
-    }
-    
-    // Keep the eye study moving when the browser permits autoplay.
-    const eyeLoop = document.querySelector('.eye-loop');
-    if (eyeLoop && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        eyeLoop.play().catch(function() {
-            // Native controls are intentionally omitted; playback can begin after browser policy allows it.
-        });
-    }
-
-
-    // Show content after login
-    setTimeout(function() {
-        loadingScreen.classList.add('hide');
-        mainContent.classList.add('visible');
-    }, 500);
-    
-    // Show admin link if admin
-    if (sessionStorage.getItem('isAdmin') === 'true') {
-        const adminLink = document.getElementById('adminLink');
-        if (adminLink) adminLink.style.display = 'inline-block';
-    }
-    
-    // Work With Me button modal
-    const modal = document.getElementById('imageModal');
-    const workBtn = document.getElementById('workWithMeBtn');
-    const closeBtn = document.querySelector('.close-modal');
-    
-    if (workBtn) {
-        workBtn.onclick = function() {
-            modal.style.display = 'flex';
-        };
-    }
-    
-    if (closeBtn) {
-        closeBtn.onclick = function() {
-            modal.style.display = 'none';
-        };
-    }
-    
-    if (modal) {
-        modal.onclick = function(e) {
-            if (e.target === modal) modal.style.display = 'none';
-        };
-    }
-    
-    // Logout button
-    const logoutBtn = document.getElementById('logoutBtn');
-    if (logoutBtn) {
-        logoutBtn.onclick = function(e) {
-            e.preventDefault();
-            sessionStorage.removeItem('isLoggedIn');
-            sessionStorage.removeItem('isAdmin');
-            window.location.href = 'whale/';
-        };
-    }
-    
-    // Mobile menu
-    const hamburger = document.querySelector('.hamburger');
-    const nav = document.querySelector('nav');
-    
-    if (window.innerWidth <= 995 && hamburger) {
-        hamburger.style.display = 'block';
-    }
-    
-    if (hamburger) {
-        hamburger.onclick = function() {
-            nav.classList.toggle('active');
-        };
-    }
-    
-    window.onresize = function() {
-        if (window.innerWidth > 995) {
-            if (hamburger) hamburger.style.display = 'none';
-            if (nav) nav.classList.remove('active');
-        } else {
-            if (hamburger) hamburger.style.display = 'block';
-        }
-    };
-    
-    const navLinks = document.querySelectorAll('nav a');
-    for (let i = 0; i < navLinks.length; i++) {
-        navLinks[i].onclick = function() {
-            if (nav) nav.classList.remove('active');
-        };
-    }
-})();
-</script>
-
-</body>
-</html>
+<div class="scanlines"></div><div class="grid-bg"></div>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark">P</span><span>PRIMFLO <small>PERSONAL SYSTEMS</small></span></a>
+  <div class="top-status"><i></i> J.A.R.V.I.S. ONLINE <span> // SESSION VERIFIED</span></div>
+  <button id="logoutBtn" class="logout">LOG OUT ↗</button>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="hero-copy">
+  <p class="eyebrow">PERSONAL INTERFACE / BUILD 26.12</p>
+  <h1>GOOD EVENING,<br><span>PRIMFLO.</span></h1>
+  <p class="lead">Observe. Analyze. Experiment. Build.</p>
+  <p class="intro">An independent workspace for systems thinking, market research, code experiments and ideas in progress.</p>
+  <div class="hero-actions"><a href="#console" class="primary-btn">OPEN COMMAND CONSOLE <b>↘</b></a><a href="pluto/" class="text-btn">ACCESS PLUTO ↗</a></div>
+ </div>
+ <div class="reactor-wrap">
+  <div class="reactor-label label-top">CORE SYSTEM / P-01</div>
+  <div class="reactor"><div class="reactor-ring ring-a"></div><div class="reactor-ring ring-b"></div><div class="reactor-core">P<span>01</span></div></div>
+  <div class="reactor-label label-bottom">POWER CORE // STABLE</div>
+ </div>
+</section>
+<section class="system-strip">
+ <div><small>CORE STATUS</small><strong><i></i> OPERATIONAL</strong></div>
+ <div><small>ACTIVE MODULES</small><strong>04 / 04</strong></div>
+ <div><small>LOCATION NODE</small><strong>KHULNA, BD</strong></div>
+ <div><small>LOCAL TIME</small><strong id="clock">--:--:--</strong></div>
+</section>
+<section class="dashboard">
+ <div class="section-heading"><span>01 / SYSTEM MODULES</span><small>SELECT A MODULE TO INSPECT</small></div>
+ <div class="module-grid">
+  <article class="module"><div class="module-head"><span>MODULE_01</span><b>01</b></div><div class="module-icon">⌘</div><h2>BUILD LAB</h2><p>Python research, ORB backtesting, automation and web experiments.</p><div class="module-foot"><span>STATUS: IN DEVELOPMENT</span><span>↗</span></div></article>
+  <article class="module"><div class="module-head"><span>MODULE_02</span><b>02</b></div><div class="module-icon">◉</div><h2>MARKET RESEARCH</h2><p>Market structure, auction theory, order flow and session-based analysis.</p><div class="module-foot"><span>STATUS: RESEARCH</span><span>↗</span></div></article>
+  <article class="module"><div class="module-head"><span>MODULE_03</span><b>03</b></div><div class="module-icon">⌁</div><h2>LINUX SYSTEMS</h2><p>Ubuntu, terminal workflows, software configuration and troubleshooting.</p><div class="module-foot"><span>STATUS: ACTIVE</span><span>↗</span></div></article>
+  <article class="module pluto-module" onclick="location.href='pluto/'"><div class="module-head"><span>MODULE_04</span><b>04</b></div><div class="module-icon">◐</div><h2>PLUTO</h2><p>A separate private space. Open its dedicated access portal.</p><div class="module-foot"><span>STATUS: LOCKED PORTAL</span><span>↗</span></div></article>
+ </div>
+</section>
+<section class="console-section" id="console">
+ <div class="section-heading"><span>02 / COMMAND LINE</span><small>INTERACTIVE INTERFACE // TYPE HELP</small></div>
+ <div class="terminal">
+  <div class="terminal-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>primflo@jarvis: ~</span><span class="terminal-live">● CONNECTED</span></div>
+  <div class="terminal-output" id="terminalOutput"><p class="sys-line">J.A.R.V.I.S. interface initialized.</p><p>Type <b>help</b> to list available commands.</p></div>
+  <form id="terminalForm" class="terminal-input"><label for="commandInput">primflo@jarvis:~$</label><input id="commandInput" autocomplete="off" spellcheck="false" placeholder="enter command..." aria-label="Terminal command"><button type="submit">EXECUTE ↵</button></form>
+ </div>
+ <div class="command-hints"><span>AVAILABLE:</span><button data-command="help">help</button><button data-command="about">about</button><button data-command="projects">projects</button><button data-command="research">research</button><button data-command="pluto">pluto</button><button data-command="clear">clear</button></div>
+</section>
+<footer><span>PRIMFLO // PERSONAL SYSTEMS INTERFACE</span><span>BUILT TO EXPLORE WHAT'S POSSIBLE <b>✳</b></span></footer>
+</main>
+<script src="jarvis.js"></script>
+</body></html>
