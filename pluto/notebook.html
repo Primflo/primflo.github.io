@@ -7,565 +7,315 @@
     <link rel="stylesheet" href="style.css">
     <title>أحبك | Pluto</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: #000000;
+            background: #000;
             font-family: 'Poppins', system-ui, sans-serif;
             min-height: 100vh;
-            padding: 20px;
+            padding: clamp(10px, 1.5vw, 20px);
             position: relative;
+            overflow-x: hidden;
         }
-
-        /* Fully Transparent Background Image (clearly visible) */
         body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url('dra.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            opacity: 1;
-            z-index: 0;
-            pointer-events: none;
+            content: ""; position: fixed; inset: 0;
+            background: url('dra.jpg') center / cover no-repeat;
+            opacity: 1; z-index: 0; pointer-events: none;
         }
-
-        /* Love Note Container */
         .death-note {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: rgba(0, 0, 0, 0.6);
-            border: 2px solid #8b0000;
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 0 30px rgba(139, 0, 0, 0.5);
+            width: 100%; max-width: none;
+            min-height: calc(100vh - 40px); min-height: calc(100svh - clamp(20px, 3vw, 40px));
+            margin: 0; padding: 25px;
+            background: rgba(0,0,0,.62);
+            border: 2px solid #8b0000; border-radius: 20px;
+            box-shadow: 0 0 30px rgba(139,0,0,.5);
             animation: glowPulse 3s ease-in-out infinite;
-            position: relative;
-            z-index: 1;
-            backdrop-filter: blur(3px);
+            position: relative; z-index: 1; backdrop-filter: blur(3px);
         }
-
         @keyframes glowPulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(139, 0, 0, 0.4); }
-            50% { box-shadow: 0 0 50px rgba(220, 53, 69, 0.7); }
+            0%,100% { box-shadow: 0 0 20px rgba(139,0,0,.4); }
+            50% { box-shadow: 0 0 50px rgba(220,53,69,.7); }
         }
-
-        /* Header */
-        .death-header {
-            text-align: center;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #8b0000;
-            padding-bottom: 15px;
+        .death-header { text-align: center; margin-bottom: 22px; border-bottom: 2px solid #8b0000; padding-bottom: 15px; }
+        .death-header h1.arabic-title {
+            font-family: 'Noto Naskh Arabic','Amiri',serif;
+            font-size: clamp(3rem,8vw,5.5rem); line-height: 1.35; letter-spacing: 0;
+            color: #dc3545; text-shadow: 0 0 12px #ff0000,0 0 28px rgba(220,53,69,.8);
         }
-
-        .death-header h1 {
-            font-size: 2.5rem;
-            color: #dc3545;
-            text-shadow: 0 0 10px #ff0000;
+        .love-subtitle { color: #d7a0a0; font-size: 1rem; margin-top: 5px; }
+        /* T wallpaper and its controls live inside the glowing Pluto frame. */
+        .t-wallpaper {
+            position: relative; width: 100%; height: min(66vh, 680px); min-height: 260px;
+            overflow: hidden; background: #000; border: 1px solid rgba(183,75,75,.65);
+            border-radius: 13px; box-shadow: 0 0 20px rgba(139,0,0,.28);
+            margin-bottom: 25px; isolation: isolate;
         }
-
-        .death-header p {
-            color: #888;
-            font-size: 0.9rem;
-            margin-top: 8px;
+        .t-wallpaper img {
+            display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
+            transform: scale(1); transform-origin: center; transition: transform .12s ease-out;
         }
-
-        /* Add Note Section */
+        .t-wallpaper::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background: linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%,transparent 72%,rgba(0,0,0,.25));
+        }
+        .prim-control {
+            position: absolute; z-index: 3; top: 17px; left: 20px; color: #b74b4b;
+            text-decoration: none; font-weight: 700; font-size: 1.35rem;
+            text-shadow: 0 2px 12px rgba(0,0,0,.9); cursor: pointer;
+        }
+        .zoom-controls { position: absolute; z-index: 4; right: 16px; bottom: 16px; display: flex; gap: 9px; }
+        .zoom-controls button {
+            width: 43px; height: 43px; border: 1px solid rgba(183,75,75,.9);
+            border-radius: 50%; background: rgba(0,0,0,.7); color: #fff;
+            font: 600 24px Poppins,sans-serif; cursor: pointer; backdrop-filter: blur(8px);
+        }
+        .zoom-controls button:hover { background: #b74b4b; }
+        .music-status {
+            position: absolute; z-index: 4; left: 50%; bottom: 23px; transform: translateX(-50%);
+            color: #fff; background: rgba(0,0,0,.72); padding: 7px 13px; border-radius: 20px;
+            font: 11px Poppins,sans-serif; letter-spacing: 1px; opacity: 0;
+            transition: opacity .2s; pointer-events: none; white-space: nowrap;
+        }
+        .music-status.visible { opacity: 1; }
         .add-section {
-            background: rgba(139, 0, 0, 0.15);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 30px;
-            border: 1px solid #8b0000;
+            background: rgba(139,0,0,.15); border: 1px solid #8b0000;
+            border-radius: 15px; padding: 20px; margin-bottom: 30px;
         }
-
-        .add-section h3 {
-            color: #dc3545;
-            margin-bottom: 15px;
+        .add-section h3,.notes-header h3 { color: #dc3545; margin-bottom: 15px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group input,.form-group textarea {
+            width: 100%; padding: 12px; background: rgba(0,0,0,.7);
+            border: 1px solid #8b0000; border-radius: 8px; color: white; font-size: 1rem;
         }
-
-        .form-group {
-            margin-bottom: 15px;
+        .form-group input:focus,.form-group textarea:focus {
+            outline: none; border-color: #dc3545; box-shadow: 0 0 10px rgba(220,53,69,.5);
         }
-
-        .form-group input, .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            background: rgba(0, 0, 0, 0.7);
-            border: 1px solid #8b0000;
-            border-radius: 8px;
-            color: white;
-            font-size: 1rem;
-        }
-
-        .form-group input:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: #dc3545;
-            box-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
-
+        .form-group textarea { resize: vertical; min-height: 80px; }
         .btn-add {
-            background: linear-gradient(135deg, #8b0000, #dc3545);
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.3s ease;
+            background: linear-gradient(135deg,#8b0000,#dc3545); color: white; border: 0;
+            padding: 12px 25px; border-radius: 8px; font-size: 1rem; font-weight: bold;
+            cursor: pointer; width: 100%; transition: all .3s ease;
         }
-
-        .btn-add:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 20px rgba(220, 53, 69, 0.5);
-        }
-
-        /* Notes List */
-        .notes-section {
-            margin-top: 30px;
-        }
-
-        .notes-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .notes-header h3 {
-            color: #dc3545;
-            font-size: 1.5rem;
-        }
-
+        .btn-add:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(220,53,69,.5); }
+        .notes-section { margin-top: 30px; }
+        .notes-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+        .notes-header h3 { font-size: 1.5rem; margin: 0; }
         .btn-delete-all {
-            background: rgba(220, 53, 69, 0.2);
-            border: 1px solid #dc3545;
-            color: #dc3545;
-            padding: 8px 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            background: rgba(220,53,69,.2); border: 1px solid #dc3545; color: #dc3545;
+            padding: 8px 15px; border-radius: 8px; cursor: pointer;
         }
-
-        .btn-delete-all:hover {
-            background: #dc3545;
-            color: white;
-        }
-
-        /* Note Card */
+        .btn-delete-all:hover { background: #dc3545; color: white; }
         .note-card {
-            background: rgba(0, 0, 0, 0.5);
-            border-left: 4px solid #dc3545;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(1px);
+            background: rgba(0,0,0,.5); border-left: 4px solid #dc3545; border-radius: 10px;
+            padding: 15px; margin-bottom: 15px; backdrop-filter: blur(1px);
         }
-
-        .note-card:hover {
-            background: rgba(139, 0, 0, 0.25);
-            transform: translateX(5px);
-        }
-
-        .note-title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #dc3545;
-            text-shadow: 0 0 5px #ff0000;
-            margin-bottom: 10px;
-        }
-
-        .note-body {
-            color: #ccc;
-            margin: 10px 0;
-            white-space: pre-wrap;
-        }
-
-        .note-date {
-            font-size: 0.8rem;
-            color: #666;
-            margin-bottom: 10px;
-        }
-
-        /* Comments Section */
-        .note-comments {
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 8px;
-            padding: 10px;
-            margin-top: 10px;
-        }
-
-        .note-comments h4 {
-            color: #dc3545;
-            font-size: 0.8rem;
-            margin-bottom: 8px;
-        }
-
-        .comment-item {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 5px 10px;
-            margin-bottom: 5px;
-            border-radius: 5px;
-            font-size: 0.8rem;
-            color: #ccc;
-        }
-
-        .comment-author {
-            color: #dc3545;
-            font-weight: bold;
-        }
-
-        .add-comment {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-            flex-wrap: wrap;
-        }
-
-        .add-comment input {
-            flex: 1;
-            padding: 8px;
-            background: rgba(0, 0, 0, 0.7);
-            border: 1px solid #8b0000;
-            border-radius: 5px;
-            color: white;
-            font-size: 0.8rem;
-        }
-
-        .add-comment button {
-            background: #8b0000;
-            color: white;
-            border: none;
-            padding: 5px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
-
-        /* Note Actions */
-        .note-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-            justify-content: flex-end;
-        }
-
-        .note-actions button {
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-            padding: 5px;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-edit { color: #ffc107; }
-        .btn-delete { color: #dc3545; }
-
-        /* Shinigami Eyes Glow */
+        .note-card:hover { background: rgba(139,0,0,.25); }
+        .note-title { font-size: 1.5rem; font-weight: bold; color: #dc3545; text-shadow: 0 0 5px #ff0000; margin-bottom: 10px; }
+        .note-body { color: #ccc; margin: 10px 0; white-space: pre-wrap; }
+        .note-date { font-size: .8rem; color: #999; margin-bottom: 10px; }
+        .note-comments { background: rgba(0,0,0,.5); border-radius: 8px; padding: 10px; margin-top: 10px; }
+        .note-comments h4 { color: #dc3545; font-size: .8rem; margin-bottom: 8px; }
+        .comment-item { background: rgba(255,255,255,.05); padding: 5px 10px; margin-bottom: 5px; border-radius: 5px; font-size: .8rem; color: #ccc; }
+        .comment-author { color: #dc3545; font-weight: bold; }
+        .add-comment { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        .add-comment input { flex: 1; min-width: 120px; padding: 8px; background: rgba(0,0,0,.7); border: 1px solid #8b0000; border-radius: 5px; color: white; }
+        .add-comment button { background: #8b0000; color: white; border: 0; padding: 5px 12px; border-radius: 5px; cursor: pointer; }
+        .note-actions { display: flex; gap: 10px; margin-top: 10px; justify-content: flex-end; }
+        .note-actions button { background: transparent; border: 0; cursor: pointer; font-size: 1rem; padding: 5px; }
+        .btn-edit { color: #ffc107; } .btn-delete { color: #dc3545; }
         .shinigami-glow {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            background: radial-gradient(circle, rgba(220, 53, 69, 0.15), transparent);
-            z-index: 999;
-            animation: eyeGlow 4s ease-in-out infinite;
+            position: fixed; inset: 0; pointer-events: none;
+            background: radial-gradient(circle,rgba(220,53,69,.15),transparent);
+            z-index: 5; animation: eyeGlow 4s ease-in-out infinite;
         }
-
-        @keyframes eyeGlow {
-            0%, 100% { opacity: 0; }
-            50% { opacity: 0.3; }
-        }
-
-        /* Navigation Links */
-        .nav-links {
-            text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #8b0000;
-        }
-
-        .nav-links a {
-            color: #dc3545;
-            text-decoration: none;
-            margin: 0 15px;
-            transition: all 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            text-shadow: 0 0 10px #ff0000;
-        }
-
-        .empty-message {
-            text-align: center;
-            color: #666;
-            padding: 40px;
-        }
-
+        @keyframes eyeGlow { 0%,100% { opacity: 0; } 50% { opacity: .3; } }
+        .nav-links { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #8b0000; }
+        .nav-links a { color: #dc3545; text-decoration: none; margin: 0 15px; }
+        .nav-links a:hover { text-shadow: 0 0 10px #ff0000; }
+        .empty-message { text-align: center; color: #aaa; padding: 40px; }
         @media (max-width: 600px) {
-            .death-note { padding: 20px; }
+            .death-note { padding: 18px 14px; border-radius: 15px; }
+            .t-wallpaper { height: 52vh; min-height: 240px; }
+            .prim-control { top: 12px; left: 14px; }
             .note-title { font-size: 1.2rem; }
         }
-
-        /* Full-browser layout while preserving the red glowing frame */
-        html, body {
-            width: 100%;
-            min-height: 100%;
-        }
-
-        body {
-            min-height: 100vh;
-            min-height: 100svh;
-            padding: clamp(10px, 1.5vw, 20px);
-            overflow-x: hidden;
-            overflow-y: auto;
-        }
-
-        .death-note {
-            width: 100%;
-            max-width: none;
-            min-height: calc(100vh - 40px);
-            min-height: calc(100svh - clamp(20px, 3vw, 40px));
-            margin: 0;
-        }
-
-        .death-header h1.arabic-title {
-            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
-            font-size: clamp(3rem, 8vw, 5.5rem);
-            line-height: 1.35;
-            letter-spacing: 0;
-            text-shadow: 0 0 12px #ff0000, 0 0 28px rgba(220, 53, 69, .8);
-        }
-
-        .love-subtitle {
-            color: #d7a0a0;
-            font-size: 1rem;
-        }
-
-        @media (max-width: 600px) {
-            .death-note {
-                min-height: calc(100svh - 20px);
-                padding: 18px 14px;
-                border-radius: 15px;
-            }
-        }
-
     </style>
 </head>
 <body>
-
     <div class="shinigami-glow"></div>
-
-    <div class="death-note">
-        <div class="death-header">
+    <main class="death-note">
+        <header class="death-header">
             <h1 class="arabic-title" lang="ar" dir="rtl">أحبك</h1>
             <p class="love-subtitle">A little place for words that matter.</p>
-        </div>
+        </header>
 
-        <!-- Add Note Section -->
-        <div class="add-section">
+        <section class="t-wallpaper" aria-label="Wallpaper with zoom and music controls">
+            <img id="wallpaperImage" src="../assets/video/Screenshot%20From%202026-12-20%2022-18-28.png" alt="Wallpaper image">
+            <a href="#" class="prim-control" id="primControl" aria-label="Click to play or pause music; double-click to return home">Prim</a>
+            <div class="zoom-controls" aria-label="Wallpaper zoom controls">
+                <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+                <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+            </div>
+            <div class="music-status" id="musicStatus" aria-live="polite">MUSIC PAUSED</div>
+        </section>
+        <audio id="backgroundMusic" preload="none" loop>
+            <source src="../assets/video/Teri%20Nazron%20Ke%20Sadke%20Mein%20Jaan%20Vaar%20Dunga%20_%20Teri%20Nazron%20Ke%20Sadke%20_%20Ruposh%20Song%20_%20TrandHits%20Music%20%5BQmoPUx1qkOY%5D.mp3" type="audio/mpeg">
+        </audio>
+
+        <section class="add-section">
             <h3><i class="fas fa-pen"></i> Leave a message</h3>
-            <div class="form-group">
-                <input type="text" id="noteTitle" placeholder="Title / Name">
-            </div>
-            <div class="form-group">
-                <textarea id="noteBody" placeholder="Write the details here..."></textarea>
-            </div>
-            <button class="btn-add" id="addNoteBtn">
-                <i class="fas fa-heart"></i> Save message
-            </button>
-        </div>
+            <div class="form-group"><input type="text" id="noteTitle" placeholder="Title / Name"></div>
+            <div class="form-group"><textarea id="noteBody" placeholder="Write the details here..."></textarea></div>
+            <button class="btn-add" id="addNoteBtn"><i class="fas fa-heart"></i> Save message</button>
+        </section>
 
-        <!-- Notes List -->
-        <div class="notes-section">
+        <section class="notes-section">
             <div class="notes-header">
                 <h3><i class="fas fa-heart"></i> Little memories</h3>
-                <button class="btn-delete-all" id="deleteAllBtn">
-                    <i class="fas fa-trash-alt"></i> Remove All
-                </button>
+                <button class="btn-delete-all" id="deleteAllBtn"><i class="fas fa-trash-alt"></i> Remove All</button>
             </div>
             <div id="notesContainer"></div>
-        </div>
-
-        <div class="nav-links">
-            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        </section>
+        <footer class="nav-links">
+            <a href="../index.html"><i class="fas fa-home"></i> Home</a>
             <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
-        </div>
-    </div>
+        </footer>
+    </main>
 
     <script>
-        // ========== LOGIN CHECK ==========
-        if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') {
-            window.location.href = 'whale/';
+        if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') window.location.href = 'whale/';
+        const wallpaper = document.getElementById('wallpaperImage');
+        let zoom = 1;
+        function setZoom(value) {
+            zoom = Math.min(4, Math.max(0.25, value));
+            wallpaper.style.transform = 'scale(' + zoom + ')';
         }
+        document.querySelector('.t-wallpaper').addEventListener('wheel', event => {
+            if (event.target.closest('.zoom-controls')) return;
+            event.preventDefault();
+            setZoom(zoom + (event.deltaY < 0 ? 0.15 : -0.15));
+        }, { passive: false });
+        document.getElementById('zoomIn').addEventListener('click', () => setZoom(zoom + 0.2));
+        document.getElementById('zoomOut').addEventListener('click', () => setZoom(zoom - 0.2));
 
-        // ========== LOVE NOTE DATA ==========
+        const audio = document.getElementById('backgroundMusic');
+        const primControl = document.getElementById('primControl');
+        const musicStatus = document.getElementById('musicStatus');
+        let clickTimer, statusTimer;
+        function showMusicStatus(message) {
+            musicStatus.textContent = message;
+            musicStatus.classList.add('visible');
+            clearTimeout(statusTimer);
+            statusTimer = setTimeout(() => musicStatus.classList.remove('visible'), 1600);
+        }
+        async function toggleMusic() {
+            if (audio.paused) {
+                try { await audio.play(); showMusicStatus('MUSIC PLAYING'); }
+                catch (error) { showMusicStatus('MUSIC COULD NOT PLAY'); }
+            } else { audio.pause(); showMusicStatus('MUSIC PAUSED'); }
+        }
+        primControl.addEventListener('click', event => {
+            event.preventDefault(); clearTimeout(clickTimer);
+            clickTimer = setTimeout(toggleMusic, 260);
+        });
+        primControl.addEventListener('dblclick', event => {
+            event.preventDefault(); clearTimeout(clickTimer); window.location.href = '../index.html';
+        });
+
         let deathNotes = JSON.parse(sessionStorage.getItem('deathNotes')) || [];
-
         function saveNotes() {
             sessionStorage.setItem('deathNotes', JSON.stringify(deathNotes));
             renderNotes();
         }
-
         function escapeHtml(text) {
             if (!text) return '';
             const div = document.createElement('div');
             div.textContent = text;
             return div.innerHTML;
         }
-
         function renderNotes() {
             const container = document.getElementById('notesContainer');
-            
             if (deathNotes.length === 0) {
                 container.innerHTML = '<div class="empty-message"><i class="fas fa-book"></i><p>Nothing here yet. Leave a little message.</p></div>';
                 return;
             }
-
             container.innerHTML = deathNotes.map(note => `
-                <div class="note-card" data-id="${note.id}">
+                <article class="note-card" data-id="${note.id}">
                     <div class="note-title">✍️ ${escapeHtml(note.title)}</div>
                     <div class="note-body">📝 ${escapeHtml(note.body)}</div>
                     <div class="note-date">📅 ${note.date || 'Unknown date'}</div>
-                    
                     <div class="note-comments">
                         <h4><i class="fas fa-comments"></i> Comments (${note.comments ? note.comments.length : 0})</h4>
-                        ${note.comments && note.comments.length > 0 ? note.comments.map(comment => `
-                            <div class="comment-item">
-                                <span class="comment-author">👤 ${escapeHtml(comment.author)}:</span> ${escapeHtml(comment.text)}
-                                <small style="color:#666;"> (${comment.date})</small>
-                            </div>
-                        `).join('') : '<div style="color:#666; font-size:0.8rem;">No comments yet.</div>'}
-                        
+                        ${note.comments && note.comments.length ? note.comments.map(comment => `
+                            <div class="comment-item"><span class="comment-author">👤 ${escapeHtml(comment.author)}:</span> ${escapeHtml(comment.text)} <small style="color:#999;">(${comment.date})</small></div>
+                        `).join('') : '<div style="color:#999;font-size:.8rem;">No comments yet.</div>'}
                         <div class="add-comment">
                             <input type="text" id="commentAuthor_${note.id}" placeholder="Your name" maxlength="20">
                             <input type="text" id="commentText_${note.id}" placeholder="Add a comment...">
                             <button onclick="addComment(${note.id})">Post</button>
                         </div>
                     </div>
-                    
                     <div class="note-actions">
                         <button class="btn-edit" onclick="editNote(${note.id})"><i class="fas fa-edit"></i> Edit</button>
                         <button class="btn-delete" onclick="deleteNote(${note.id})"><i class="fas fa-trash"></i> Delete</button>
                     </div>
-                </div>
+                </article>
             `).join('');
         }
-
         function addNote() {
             const title = document.getElementById('noteTitle').value.trim();
             const body = document.getElementById('noteBody').value.trim();
-
-            if (!title && !body) {
-                alert('Please enter a title or content!');
-                return;
-            }
-
-            const newId = deathNotes.length > 0 ? Math.max(...deathNotes.map(n => n.id)) + 1 : 1;
-            
-            deathNotes.unshift({
-                id: newId,
-                title: title || 'Untitled',
-                body: body || 'No content',
-                date: new Date().toLocaleString(),
-                comments: []
-            });
-
+            if (!title && !body) { alert('Please enter a title or content!'); return; }
+            const newId = deathNotes.length ? Math.max(...deathNotes.map(n => n.id)) + 1 : 1;
+            deathNotes.unshift({ id: newId, title: title || 'Untitled', body: body || 'No content', date: new Date().toLocaleString(), comments: [] });
             document.getElementById('noteTitle').value = '';
             document.getElementById('noteBody').value = '';
             saveNotes();
         }
-
         function editNote(id) {
             const note = deathNotes.find(n => n.id === id);
+            if (!note) return;
             const newTitle = prompt('Edit title:', note.title);
             const newBody = prompt('Edit content:', note.body);
-            
             if (newTitle !== null && newTitle.trim()) note.title = newTitle.trim();
             if (newBody !== null) note.body = newBody.trim() || 'No content';
             saveNotes();
         }
-
         function deleteNote(id) {
             if (confirm('Remove this message?')) {
                 deathNotes = deathNotes.filter(n => n.id !== id);
                 saveNotes();
             }
         }
-
         function addComment(id) {
-            const authorInput = document.getElementById(`commentAuthor_${id}`);
-            const textInput = document.getElementById(`commentText_${id}`);
+            const authorInput = document.getElementById('commentAuthor_' + id);
+            const textInput = document.getElementById('commentText_' + id);
             const author = authorInput.value.trim();
             const text = textInput.value.trim();
-            
-            if (!author) {
-                alert('Please enter your name');
-                return;
-            }
-            if (!text) {
-                alert('Please enter a comment');
-                return;
-            }
-            
+            if (!author) { alert('Please enter your name'); return; }
+            if (!text) { alert('Please enter a comment'); return; }
             const note = deathNotes.find(n => n.id === id);
+            if (!note) return;
             if (!note.comments) note.comments = [];
-            
-            note.comments.push({
-                author: author,
-                text: text,
-                date: new Date().toLocaleString()
-            });
-            
+            note.comments.push({ author, text, date: new Date().toLocaleString() });
             authorInput.value = '';
             textInput.value = '';
             saveNotes();
         }
-
         function deleteAllNotes() {
-            if (confirm('⚠️ THIS CANNOT BE UNDONE! ⚠️\n\nDelete ALL saved messages?')) {
+            if (confirm('Remove ALL saved messages? This cannot be undone.')) {
                 deathNotes = [];
                 saveNotes();
             }
         }
-
-        // ========== LOGOUT ==========
         function logout() {
             sessionStorage.removeItem('isPlutoLoggedIn');
             window.location.href = 'whale/';
         }
-
-        // ========== EVENT LISTENERS ==========
         document.getElementById('addNoteBtn').addEventListener('click', addNote);
         document.getElementById('deleteAllBtn').addEventListener('click', deleteAllNotes);
-        document.getElementById('logoutBtn').addEventListener('click', function(e) {
-            e.preventDefault();
-            logout();
+        document.getElementById('logoutBtn').addEventListener('click', event => {
+            event.preventDefault(); logout();
         });
-
-        // Initialize
         renderNotes();
     </script>
 </body>
