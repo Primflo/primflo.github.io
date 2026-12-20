@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <title>Prim - Home</title>
+    <title>PRIMFLO — Observe · Analyze · Experiment · Build</title>
     <style>
         .loading-screen {
             position: fixed;
@@ -71,14 +71,10 @@
         <a href="index.html" class="logo">Prim</a>
         <nav>
             <a href="index.html" class="active">Home</a>
-            <a href="services.html">Services</a>
+            <a href="#build-lab">Build Lab</a>
+            <a href="#research-desk">Research Desk</a>
             <a href="#eye-observation">Observation</a>
             <a href="skills.html">Skills</a>
-            <a href="T.html">T</a>
-            <a href="education.html">Education</a>
-            <a href="experience.html">Experience</a>
-            <a href="deathlist.html">List of Death</a>
-            <a href="favorites.html">Favorite Content</a>
             <a href="contact.html">Contact</a>
             <a href="pluto.html">Pluto</a>
             <a href="admin.html" id="adminLink" style="display: none;">Admin</a>
@@ -87,21 +83,69 @@
         <div class="hamburger" style="display: none; font-size: 30px; cursor: pointer;">☰</div>
     </header>
 
-    <section class="home">
-        <div class="home-img">
-            <img src="main.jpg" alt="Prim">
-        </div>
-        <div class="home-content">
-            <h1>Hi, It's <span>Prim</span></h1>
-            <h3 class="typing-text">I'm a <span></span></h3>
-            <p>Welcome to my creative portfolio! I'm a passionate developer who loves building amazing web experiences. With expertise in modern web technologies, I create responsive, beautiful, and functional websites that leave a lasting impression.</p>
-            <div class="social-icons">
-                <a href="https://linkedin.com/in/prim" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/prim" target="_blank"><i class="fa-brands fa-github"></i></a>
-                <a href="https://twitter.com/prim" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="https://instagram.com/prim" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    <section class="home prim-hero">
+        <div class="prim-hero-copy">
+            <div class="prim-eyebrow"><span class="status-dot"></span> INDEPENDENT MIND · ALWAYS LEARNING</div>
+            <p class="prim-index">PORTFOLIO / 001 — PRIMFLO</p>
+            <h1>Curiosity<br>becomes <span>creation.</span></h1>
+            <p class="prim-intro">I observe systems, question how they work, experiment with ideas, and build things to understand them better.</p>
+            <div class="prim-process"><span>OBSERVE</span><i>→</i><span>ANALYZE</span><i>→</i><span>EXPERIMENT</span><i>→</i><span>BUILD</span></div>
+            <div class="prim-actions">
+                <a class="prim-button prim-button-main" href="#build-lab">Explore my work <span>↗</span></a>
+                <a class="prim-text-link" href="contact.html">Get in touch</a>
             </div>
-            <button class="btn" id="workWithMeBtn">HUG ME</button>
+        </div>
+        <div class="prim-portrait-wrap">
+            <div class="prim-portrait-frame"><img src="main.jpg" alt="Prim portrait"></div>
+            <div class="prim-portrait-note"><span>FIG. 01</span><span>THE OBSERVER / THE ARCHITECT</span></div>
+            <div class="prim-coordinate">PRIMFLO<br>KHULNA · BD</div>
+        </div>
+    </section>
+
+    <section class="prim-manifesto" aria-label="Portfolio introduction">
+        <div class="prim-section-label">01 / THE APPROACH</div>
+        <div class="prim-manifesto-copy">
+            <h2>Not here to look busy.<br><span>Here to understand.</span></h2>
+            <p>This is a living record of experiments, technical interests, questions, and things I make while learning. I value clear thinking over noise, useful work over labels, and progress through curiosity.</p>
+        </div>
+    </section>
+
+    <section class="prim-work-section" id="build-lab">
+        <div class="prim-section-head"><div><span class="prim-section-label">02 / BUILD LAB</span><h2>Things in motion<span>.</span></h2></div><p>Experiments that turn ideas into working systems.</p></div>
+        <div class="prim-project-grid">
+            <article class="prim-project-card prim-project-feature">
+                <div class="prim-card-top"><span>PROJECT / 001</span><span>PYTHON · DATA</span></div>
+                <div class="prim-project-symbol">⌘</div>
+                <h3>ORB Backtesting Lab</h3>
+                <p>A Python research project exploring opening-range breakout rules, session timing, retests, and historical market data.</p>
+                <div class="prim-tags"><span>Python</span><span>Backtesting</span><span>Market data</span></div>
+                <span class="prim-card-status">IN DEVELOPMENT</span>
+            </article>
+            <article class="prim-project-card">
+                <div class="prim-card-top"><span>PROJECT / 002</span><span>WEB · INTERACTION</span></div>
+                <div class="prim-project-symbol">◉</div>
+                <h3>Visual Observation</h3>
+                <p>An ongoing visual experiment with eye movement, looping video, image studies, and perception.</p>
+                <div class="prim-tags"><span>HTML</span><span>CSS</span><span>Motion</span></div>
+                <a class="prim-card-link" href="#eye-observation">View the study ↗</a>
+            </article>
+            <article class="prim-project-card">
+                <div class="prim-card-top"><span>PROJECT / 003</span><span>LINUX · SYSTEMS</span></div>
+                <div class="prim-project-symbol">⌁</div>
+                <h3>Linux Workbench</h3>
+                <p>Learning by configuring a Linux desktop, exploring tools, troubleshooting software, and understanding the system underneath.</p>
+                <div class="prim-tags"><span>Ubuntu</span><span>Terminal</span><span>Systems</span></div>
+                <span class="prim-card-status">ONGOING EXPLORATION</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="prim-research-section" id="research-desk">
+        <div class="prim-section-head"><div><span class="prim-section-label">03 / RESEARCH DESK</span><h2>Questions worth exploring<span>.</span></h2></div><p>Learning paths, not claims of mastery.</p></div>
+        <div class="prim-research-grid">
+            <article><span class="prim-research-no">A / 01</span><h3>Markets &amp; auction theory</h3><p>Studying market structure, order flow, volume, and session-based trading ideas through research and testing.</p><span class="prim-research-state">STUDYING</span></article>
+            <article><span class="prim-research-no">A / 02</span><h3>Code &amp; automation</h3><p>Using Python and web technologies to turn questions into small tools, experiments, and repeatable workflows.</p><span class="prim-research-state">BUILDING</span></article>
+            <article><span class="prim-research-no">A / 03</span><h3>Systems &amp; technology</h3><p>Exploring Linux, software, and the logic behind the tools I use every day.</p><span class="prim-research-state">EXPLORING</span></article>
         </div>
     </section>
 
