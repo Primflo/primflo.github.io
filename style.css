@@ -376,63 +376,30 @@ span { color: #b74b4b; }
 }
 
 
-/* Second ASCII observation table */
-.ascii-observation {
-    min-height: auto;
-    padding: 7rem 9% 10rem;
-    background: #000;
+/* Original rotated eye photo below the eye video */
+.eye-still {
+    width: min(100%, 1160px, calc(70vh * 716 / 432));
+    margin: 3.2rem auto 0;
+    overflow: hidden;
+    border: 1px solid rgba(183, 75, 75, 0.42);
+    border-radius: 1.4rem;
+    background: #090909;
+    box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.35), 0 0 2.5rem rgba(183, 75, 75, 0.07);
 }
-.ascii-observation-inner { width: 100%; max-width: 1200px; margin: 0 auto; }
-.ascii-heading { margin-bottom: 2.5rem; }
-.ascii-heading h2 {
-    margin: 1.1rem 0 .6rem;
-    color: #fff;
-    font-size: clamp(3rem, 5vw, 5.2rem);
-    line-height: 1.1;
+.eye-still-label {
+    display: block;
+    padding: 1.2rem 1.6rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 1rem;
+    letter-spacing: 0.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
-.ascii-heading h2 span { color: #b74b4b; }
-.ascii-heading p { color: rgba(255,255,255,.68); font-size: 1.5rem; }
-.ascii-table {
+.eye-still img {
+    display: block;
     width: 100%;
-    overflow: hidden;
-    border: 1px solid rgba(183,75,75,.5);
-    border-radius: 1.2rem;
-    background: #050914;
-    box-shadow: 0 1.5rem 5rem rgba(0,0,0,.4), 0 0 2.5rem rgba(183,75,75,.08);
-}
-.ascii-table-top, .ascii-table-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.2rem 1.8rem;
-    color: rgba(255,255,255,.55);
-    font: 500 1rem/1.4 monospace;
-    letter-spacing: .12rem;
-}
-.ascii-table-top { border-bottom: 1px solid rgba(255,255,255,.08); }
-.ascii-table-bottom { border-top: 1px solid rgba(255,255,255,.08); }
-.ascii-live { color: #b74b4b; }
-.ascii-live i {
-    display: inline-block; width: .7rem; height: .7rem; margin-right: .6rem;
-    border-radius: 50%; background: #b74b4b; box-shadow: 0 0 1rem #b74b4b;
-}
-.ascii-art {
-    margin: 0;
-    padding: clamp(1rem, 3vw, 3rem);
-    color: #e7d7bd;
-    background: radial-gradient(ellipse at center, #101522 0%, #050914 75%);
-    font: 500 clamp(4px, .82vw, 10px)/1.2 "Courier New", monospace;
-    letter-spacing: .015em;
-    white-space: pre;
-    overflow: hidden;
-    text-align: center;
-    min-height: 28rem;
+    height: auto;
+    object-fit: contain;
 }
 @media (max-width: 600px) {
-    .ascii-observation { padding: 6rem 5% 7rem; }
-    .ascii-art { font-size: clamp(3px, 1.05vw, 6px); padding: .8rem .2rem; min-height: 18rem; }
-    .ascii-table-top, .ascii-table-bottom { padding: 1rem; font-size: .8rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .ascii-art { transition: none; }
+    .eye-still { width: 100%; border-radius: 0.9rem; }
 }
