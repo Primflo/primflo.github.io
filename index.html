@@ -183,13 +183,17 @@
             fetch('assets/ascii/eyes-open.txt').then(r => r.text()),
             fetch('assets/ascii/eyes-closed.txt').then(r => r.text())
         ]).then(function(frames) {
-            let isClosed = false;
             asciiArt.textContent = frames[0];
-            window.setInterval(function() {
-                isClosed = !isClosed;
-                asciiArt.textContent = frames[isClosed ? 1 : 0];
-                asciiLabel.textContent = isClosed ? 'BLINK' : 'EYES OPEN';
-            }, 240);
+            const blink = function() {
+                asciiArt.textContent = frames[1];
+                asciiLabel.textContent = 'BLINK';
+                window.setTimeout(function() {
+                    asciiArt.textContent = frames[0];
+                    asciiLabel.textContent = 'EYES OPEN';
+                    window.setTimeout(blink, 3200);
+                }, 180);
+            };
+            window.setTimeout(blink, 3200);
         }).catch(function() {
             asciiArt.textContent = 'ASCII FRAME UNAVAILABLE';
         });
