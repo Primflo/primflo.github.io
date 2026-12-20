@@ -2,54 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070708">
-<title>PRIMFLO // ULTRON HUD</title>
+<meta name="theme-color" content="#08090c">
+<title>PRIM // Personal Interface</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="ambient"></div><div class="scanlines"></div>
-<header class="topbar">
- <a class="brand" href="#home"><span class="brand-icon">P</span><span>PRIMFLO<small>PERSONAL INTELLIGENCE SYSTEM</small></span></a>
- <div class="system-state"><i></i><span>ULTRON CORE</span><b>ONLINE</b></div>
- <div class="top-actions"><button class="mode-toggle" id="visionToggle" type="button">VISION MODE ↗</button><button class="logout" id="logoutBtn">DISCONNECT ↗</button></div>
-</header>
-<main id="home">
- <section class="vision-hud" id="visionHud" aria-label="OpenUltron vision interface">
+<body class="vision-mode">
+<main class="prim-shell" id="home">
+ <header class="prim-header">
+  <a class="prim-wordmark" href="#home">PRIM<span>.</span></a>
+  <div class="prim-header-right"><span class="prim-online"><i></i> ONLINE</span><span class="prim-clock" id="visionClock">--:--</span><button class="prim-disconnect" id="logoutBtn" type="button">LOG OUT ↗</button></div>
+ </header>
+ <section class="vision-hud" id="visionHud" aria-label="Prim personal interface">
   <div class="vision-backdrop"></div><div class="vision-wave wave-one"></div><div class="vision-wave wave-two"></div>
-  <div class="vision-head"><div class="vision-brand"><strong>U·L·T·R·O·N</strong><small>NEURAL INTERFACE · ONLINE</small><small>PRIMFLO // PERSONAL MAINFRAME</small></div><div class="vision-meta"><span id="visionClock">--:--</span><small>LOCAL SYSTEM TIME</small></div><div class="vision-tools"><span>◉</span><span>⌁</span><span>×</span></div></div>
+  <div class="vision-head"><div class="vision-brand"><strong>PRIM<span>.</span></strong><small>PERSONAL INTERFACE</small></div><div class="vision-meta"><span>MAINFRAME</span><small>SESSION ACTIVE</small></div></div>
   <div class="vision-layout">
-   <aside class="vision-transcript"><div class="vision-card-title">TRANSCRIPT <span>LIVE</span></div><p id="visionTranscript">System ready. Enter a command below to interact with the portfolio interface.</p><div class="transcript-hint">TYPE A COMMAND OR USE THE QUICK ACTIONS</div></aside>
-   <div class="vision-core"><div class="vision-rings"><i></i><i></i><i></i></div><div class="vision-particles"></div><img src="https://raw.githubusercontent.com/codeWithNitish01/OpenUltron/main/src/ultron/widget_orb/thinking.webp" alt="Animated glowing neural processor core"><div class="vision-core-status"><i></i> STANDBY</div><button class="vision-vision-btn" id="visionPulse" type="button">◎ VISION MODE</button></div>
-   <aside class="vision-system"><div class="vision-card-title">SYSTEM <span>SIMULATED</span></div><div class="vision-stat"><span>CPU</span><b>42%</b><i><em style="width:42%"></em></i></div><div class="vision-stat"><span>RAM</span><b>6.2 / 16 GB</b><i><em style="width:39%"></em></i></div><div class="vision-stat"><span>INTERFACE</span><b>READY</b><i><em style="width:86%"></em></i></div><div class="vision-health"><strong>98%</strong><span>SYSTEM<br>HEALTH</span></div><div class="vision-model"><small>ACTIVE MODULES</small><b>PORTFOLIO HUD</b><b>PLUTO WORKSPACE</b><b>WHALE ACCESS PORTAL</b></div></aside>
+   <aside class="vision-transcript"><div class="vision-card-title">ACTIVITY <span>LIVE</span></div><p id="visionTranscript">Welcome. Your personal workspace is ready.</p><div class="transcript-hint">TYPE HELP TO VIEW COMMANDS</div></aside>
+   <div class="vision-core"><div class="vision-rings"><i></i><i></i><i></i></div><div class="vision-particles"></div><img src="https://raw.githubusercontent.com/codeWithNitish01/OpenUltron/main/src/ultron/widget_orb/thinking.webp" alt="Glowing animated neural core"><div class="vision-core-status"><i></i> <span id="visionOrbStatus">READY</span></div></div>
+   <aside class="vision-system"><div class="vision-card-title">WORKSPACE <span>ACTIVE</span></div><a class="prim-module" href="pluto/"><span>01</span><b>PLUTO</b><small>WORKSPACE ↗</small></a><a class="prim-module" href="whale/"><span>02</span><b>WHALE</b><small>ACCESS PORTAL ↗</small></a><div class="vision-model"><small>FOCUS AREAS</small><b>BUILD & CODE</b><b>RESEARCH</b><b>MARKET STUDY</b></div></aside>
   </div>
-  <div class="vision-bottom"><div class="vision-now"><span>NOW</span><b id="visionState">STANDBY</b></div><form id="visionCommandForm"><span class="vision-mic">⌁</span><input id="visionCommandInput" autocomplete="off" spellcheck="false" placeholder="Type a command..." aria-label="Vision mode command"><button type="submit">➤</button></form><div class="vision-links"><a href="pluto/">PLUTO ↗</a><a href="whale/">PORTAL ↗</a><button id="classicMode" type="button">CLASSIC HUD</button></div></div>
+  <div class="vision-bottom"><div class="vision-now"><span>STATUS</span><b id="visionState">STANDBY</b></div><form id="visionCommandForm"><span class="vision-mic">›</span><input id="visionCommandInput" autocomplete="off" spellcheck="false" placeholder="Ask Prim or enter a command..." aria-label="Command input"><button type="submit" aria-label="Run command">↗</button></form><div class="vision-links"><a href="pluto/">PLUTO</a><a href="whale/">WHALE</a></div></div>
  </section>
- <div class="topline"><span>NEURAL INTERFACE <b>/</b> MAINFRAME</span><span id="clock">--:--:--</span></div>
- <section class="stage">
-  <aside class="side left">
-   <article class="panel identity"><div class="panel-title">OPERATOR PROFILE <span>01</span></div><div class="operator"><div class="operator-mark">P</div><div><strong>PRIMFLO</strong><small>PRIMARY OPERATOR</small></div></div><div class="data-row"><span>ACCESS LEVEL</span><b>ROOT / OWNER</b></div><div class="data-row"><span>SESSION</span><b class="green">VERIFIED</b></div><div class="data-row"><span>NODE</span><b>KHULNA, BD</b></div></article>
-   <article class="panel"><div class="panel-title">SYSTEM DIAGNOSTICS <span>02</span></div><div class="metric"><div><span>CORE STATUS</span><b class="green">NOMINAL</b></div><div class="meter"><i style="width:92%"></i></div></div><div class="metric"><div><span>INTERFACE</span><b>READY</b></div><div class="meter"><i style="width:78%"></i></div></div><div class="metric"><div><span>MODULE LINK</span><b>STABLE</b></div><div class="meter"><i style="width:86%"></i></div></div></article>
-  </aside>
-  <div class="core-area">
-   <div class="core-heading"><span>NEURAL PROCESSOR</span><span class="core-id">NPU // 001</span></div>
-   <div class="orb-frame"><div class="orb-halo halo-one"></div><div class="orb-halo halo-two"></div><div class="orb-cross cross-a"></div><div class="orb-cross cross-b"></div>
-    <img id="neuralOrb" src="https://raw.githubusercontent.com/codeWithNitish01/OpenUltron/main/src/ultron/widget_orb/idle.webp" alt="OpenUltron neural orb in idle state">
-    <div class="orb-caption"><i></i><span id="orbState">NEURAL CORE / IDLE</span></div>
-   </div>
-   <div class="core-foot"><span>PARTICLE FIELD <b>ACTIVE</b></span><span>NEURAL LINK <b>STANDBY</b></span></div>
-  </div>
-  <aside class="side right">
-   <article class="panel"><div class="panel-title">ACTIVITY MONITOR <span>03</span></div><div class="activity"><i></i><div><b>Interface initialized</b><small>MAINFRAME // READY</small></div><time>NOW</time></div><div class="activity"><i></i><div><b>Operator authenticated</b><small>ACCESS CONTROL</small></div><time>OK</time></div><div class="activity"><i></i><div><b>Pluto module available</b><small>LOCAL MODULE</small></div><time>READY</time></div></article>
-   <article class="panel module-panel"><div class="panel-title">QUICK ACCESS <span>04</span></div><a href="#terminal" class="module-link"><span class="module-symbol">⌘</span><span><b>COMMAND TERMINAL</b><small>INTERACTIVE CONSOLE</small></span><em>↘</em></a><a href="pluto/" class="module-link"><span class="module-symbol">◉</span><span><b>PLUTO</b><small>PRIVATE WORKSPACE</small></span><em>↗</em></a><a href="whale/" class="module-link"><span class="module-symbol">◌</span><span><b>ACCESS PORTAL</b><small>WHALE LOGIN</small></span><em>↗</em></a></article>
-  </aside>
- </section>
- <section class="bottom-grid">
-  <article class="panel terminal-panel" id="terminal"><div class="panel-title">COMMAND INTERFACE <span>TTY / 01</span></div><div class="terminal-output" id="terminalOutput"><p class="muted">ULTRON HUD // PORTFOLIO INTERFACE READY</p><p>Type <b>help</b> to inspect available commands.</p></div><form id="terminalForm"><label>primflo@ultron:~$</label><input id="commandInput" autocomplete="off" spellcheck="false" placeholder="enter command..." aria-label="Terminal command"><button>RUN ↵</button></form><div class="command-shortcuts"><button data-command="help">HELP</button><button data-command="about">ABOUT</button><button data-command="projects">PROJECTS</button><button data-command="pluto">PLUTO</button><button data-command="clear">CLEAR</button></div></article>
-  <article class="panel focus-panel"><div class="panel-title">CURRENT DIRECTIVES <span>05</span></div><div class="directive"><small>01 / BUILD</small><b>CODE & EXPERIMENT</b><p>Build lab, Python projects and interface experiments.</p></div><div class="directive"><small>02 / RESEARCH</small><b>MARKET STRUCTURE</b><p>Auction theory, order flow and systematic testing.</p></div><div class="directive"><small>03 / EXPLORE</small><b>LINUX SYSTEMS</b><p>Tools, workflows and independent technical learning.</p></div></article>
- </section>
- <footer><span>PRIMFLO // OPENULTRON HUD COMPONENTS</span><span>APACHE-2.0 ATTRIBUTION IN REPOSITORY <b>●</b></span></footer>
+ <footer class="prim-footer"><span>PRIM // PERSONAL DIGITAL SPACE</span><span>DESIGNED TO EXPLORE</span></footer>
 </main>
 <script src="jarvis.js"></script>
 </body></html>
