@@ -3,32 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Login - Red Access</title>
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Pluto Access</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <!-- Video Background -->
+    <!-- Eye video background -->
     <video autoplay loop muted playsinline id="bgVideo">
-        <source src="red.mp4" type="video/mp4">
+        <source src="../assets/video/eye-loop.mp4" type="video/mp4">
     </video>
 
-    <!-- Login Card -->
+    <!-- Transparent login card -->
     <div class="wrapper">
         <div class="pluto-icon">🌑</div>
-        
         <form id="loginForm">
-            <h1>Red Access</h1>
+            <h1>Pluto Access</h1>
             <div class="input-box">
                 <input type="text" id="username" placeholder="Username" required autocomplete="off">
-                <i class='bx bxs-user'></i>
+                <i class="bx bxs-user"></i>
             </div>
             <div class="input-box">
                 <input type="password" id="password" placeholder="Password" required>
-                <i class='bx bxs-lock-alt'></i>
+                <i class="bx bxs-lock-alt"></i>
             </div>
-            <button type="submit" class="btn">Enter</button>
+            <button type="submit" class="btn">Enter Pluto</button>
             <div id="errorMessage" class="error-message"></div>
         </form>
     </div>
