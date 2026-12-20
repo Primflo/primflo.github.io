@@ -178,7 +178,7 @@
     </main>
 
     <script>
-        if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') window.location.href = '../whale/';
+        if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') window.location.href = 'index.html';
         const wallpaper = document.getElementById('wallpaperImage');
         let zoom = 1;
         function setZoom(value) {
@@ -297,7 +297,7 @@
         }
         function logout() {
             sessionStorage.removeItem('isPlutoLoggedIn');
-            window.location.href = 'whale/';
+            window.location.href = 'index.html';
         }
 
         // Leaving Pluto ends the login session, including browser back/forward navigation.
@@ -306,7 +306,7 @@
         });
         window.addEventListener('pageshow', () => {
             if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') {
-                window.location.replace('../whale/');
+                window.location.replace('index.html');
             }
         });
         document.getElementById('addNoteBtn').addEventListener('click', addNote);
