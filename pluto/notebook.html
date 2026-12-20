@@ -178,7 +178,7 @@
     </main>
 
     <script>
-        if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') window.location.href = 'whale/';
+        if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') window.location.href = '../whale/';
         const wallpaper = document.getElementById('wallpaperImage');
         let zoom = 1;
         function setZoom(value) {
@@ -306,7 +306,7 @@
         });
         window.addEventListener('pageshow', () => {
             if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') {
-                window.location.replace('whale/');
+                window.location.replace('../whale/');
             }
         });
         document.getElementById('addNoteBtn').addEventListener('click', addNote);
