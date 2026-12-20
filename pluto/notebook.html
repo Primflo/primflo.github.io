@@ -35,19 +35,20 @@
             0%,100% { box-shadow: 0 0 20px rgba(139,0,0,.4); }
             50% { box-shadow: 0 0 50px rgba(220,53,69,.7); }
         }
-        .death-header { text-align: center; margin-bottom: 22px; border-bottom: 2px solid #8b0000; padding-bottom: 15px; }
-        .death-header h1.arabic-title {
-            font-family: 'Noto Naskh Arabic','Amiri',serif;
-            font-size: clamp(3rem,8vw,5.5rem); line-height: 1.35; letter-spacing: 0;
-            color: #dc3545; text-shadow: 0 0 12px #ff0000,0 0 28px rgba(220,53,69,.8);
-        }
-        .love-subtitle { color: #d7a0a0; font-size: 1rem; margin-top: 5px; }
-        /* T wallpaper and its controls live inside the glowing Pluto frame. */
         .t-wallpaper {
-            position: relative; width: 100%; height: min(66vh, 680px); min-height: 260px;
+            position: relative; width: 100%; height: calc(100svh - 76px); min-height: 420px;
             overflow: hidden; background: #000; border: 1px solid rgba(183,75,75,.65);
             border-radius: 13px; box-shadow: 0 0 20px rgba(139,0,0,.28);
             margin-bottom: 25px; isolation: isolate;
+        }
+        .wallpaper-topline {
+            position: absolute; z-index: 3; top: 18px; left: 22px; right: 22px;
+            display: flex; align-items: center; justify-content: space-between; gap: 18px;
+        }
+        .arabic-title {
+            color: #b74b4b; font-family: 'Noto Naskh Arabic','Amiri',serif;
+            font-size: clamp(2rem,5vw,3.2rem); line-height: 1.4;
+            text-shadow: 0 2px 12px rgba(0,0,0,.9), 0 0 16px rgba(220,53,69,.65);
         }
         .t-wallpaper img {
             display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
@@ -58,17 +59,9 @@
             background: linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%,transparent 72%,rgba(0,0,0,.25));
         }
         .prim-control {
-            position: absolute; z-index: 3; top: 17px; left: 20px; color: #b74b4b;
-            text-decoration: none; font-weight: 700; font-size: 1.35rem;
+            color: #b74b4b; text-decoration: none; font-weight: 700; font-size: 1.35rem;
             text-shadow: 0 2px 12px rgba(0,0,0,.9); cursor: pointer;
         }
-        .zoom-controls { position: absolute; z-index: 4; right: 16px; bottom: 16px; display: flex; gap: 9px; }
-        .zoom-controls button {
-            width: 43px; height: 43px; border: 1px solid rgba(183,75,75,.9);
-            border-radius: 50%; background: rgba(0,0,0,.7); color: #fff;
-            font: 600 24px Poppins,sans-serif; cursor: pointer; backdrop-filter: blur(8px);
-        }
-        .zoom-controls button:hover { background: #b74b4b; }
         .music-status {
             position: absolute; z-index: 4; left: 50%; bottom: 23px; transform: translateX(-50%);
             color: #fff; background: rgba(0,0,0,.72); padding: 7px 13px; border-radius: 20px;
@@ -133,9 +126,9 @@
         .nav-links a:hover { text-shadow: 0 0 10px #ff0000; }
         .empty-message { text-align: center; color: #aaa; padding: 40px; }
         @media (max-width: 600px) {
-            .death-note { padding: 18px 14px; border-radius: 15px; }
-            .t-wallpaper { height: 52vh; min-height: 240px; }
-            .prim-control { top: 12px; left: 14px; }
+            .death-note { padding: 8px; border-radius: 15px; }
+            .t-wallpaper { height: calc(100svh - 36px); min-height: 360px; }
+            .wallpaper-topline { top: 12px; left: 14px; right: 14px; }
             .note-title { font-size: 1.2rem; }
         }
     </style>
@@ -143,17 +136,11 @@
 <body>
     <div class="shinigami-glow"></div>
     <main class="death-note">
-        <header class="death-header">
-            <h1 class="arabic-title" lang="ar" dir="rtl">أحبك</h1>
-            <p class="love-subtitle">A little place for words that matter.</p>
-        </header>
-
-        <section class="t-wallpaper" aria-label="Wallpaper with zoom and music controls">
+        <section class="t-wallpaper" aria-label="Full-page wallpaper with music and scroll zoom">
             <img id="wallpaperImage" src="../assets/video/Screenshot%20From%202026-12-20%2022-18-28.png" alt="Wallpaper image">
-            <a href="#" class="prim-control" id="primControl" aria-label="Click to play or pause music; double-click to return home">Prim</a>
-            <div class="zoom-controls" aria-label="Wallpaper zoom controls">
-                <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
-                <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+            <div class="wallpaper-topline">
+                <a href="#" class="prim-control" id="primControl" aria-label="Click to play or pause music; double-click to return home">Prim</a>
+                <h1 class="arabic-title" lang="ar" dir="rtl">أحبك</h1>
             </div>
             <div class="music-status" id="musicStatus" aria-live="polite">MUSIC PAUSED</div>
         </section>
@@ -194,9 +181,6 @@
             event.preventDefault();
             setZoom(zoom + (event.deltaY < 0 ? 0.15 : -0.15));
         }, { passive: false });
-        document.getElementById('zoomIn').addEventListener('click', () => setZoom(zoom + 0.2));
-        document.getElementById('zoomOut').addEventListener('click', () => setZoom(zoom - 0.2));
-
         const audio = document.getElementById('backgroundMusic');
         const primControl = document.getElementById('primControl');
         const musicStatus = document.getElementById('musicStatus');
