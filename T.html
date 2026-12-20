@@ -139,12 +139,10 @@
             zoom = Math.min(4, Math.max(1, value));
             wallpaper.style.transform = 'scale(' + zoom + ')';
         }
-
         document.querySelector('.wallpaper-page').addEventListener('wheel', (event) => {
             event.preventDefault();
             setZoom(zoom + (event.deltaY < 0 ? 0.12 : -0.12));
         }, { passive: false });
-
         document.getElementById('zoomIn').addEventListener('click', () => setZoom(zoom + 0.2));
         document.getElementById('zoomOut').addEventListener('click', () => setZoom(zoom - 0.2));
 
@@ -153,14 +151,12 @@
         const musicStatus = document.getElementById('musicStatus');
         let clickTimer;
         let statusTimer;
-
         function showMusicStatus(message) {
             musicStatus.textContent = message;
             musicStatus.classList.add('visible');
             clearTimeout(statusTimer);
             statusTimer = setTimeout(() => musicStatus.classList.remove('visible'), 1600);
         }
-
         async function toggleMusic() {
             if (audio.paused) {
                 try {
@@ -174,7 +170,6 @@
                 showMusicStatus('MUSIC PAUSED');
             }
         }
-
         primControl.addEventListener('click', (event) => {
             event.preventDefault();
             clearTimeout(clickTimer);
