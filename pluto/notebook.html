@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <title>Death Note - Notebook</title>
+    <title>أحبك | Pluto</title>
     <style>
         * {
             margin: 0;
@@ -29,7 +29,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: url('pluto/dra.jpg');
+            background-image: url('dra.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -38,7 +38,7 @@
             pointer-events: none;
         }
 
-        /* Death Note Container - More Transparent */
+        /* Love Note Container */
         .death-note {
             max-width: 1200px;
             margin: 0 auto;
@@ -328,6 +328,50 @@
             .death-note { padding: 20px; }
             .note-title { font-size: 1.2rem; }
         }
+
+        /* Full-browser layout while preserving the red glowing frame */
+        html, body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: clamp(10px, 1.5vw, 20px);
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .death-note {
+            width: 100%;
+            max-width: none;
+            min-height: calc(100vh - 40px);
+            min-height: calc(100svh - clamp(20px, 3vw, 40px));
+            margin: 0;
+        }
+
+        .death-header h1.arabic-title {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            line-height: 1.35;
+            letter-spacing: 0;
+            text-shadow: 0 0 12px #ff0000, 0 0 28px rgba(220, 53, 69, .8);
+        }
+
+        .love-subtitle {
+            color: #d7a0a0;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .death-note {
+                min-height: calc(100svh - 20px);
+                padding: 18px 14px;
+                border-radius: 15px;
+            }
+        }
+
     </style>
 </head>
 <body>
@@ -336,13 +380,13 @@
 
     <div class="death-note">
         <div class="death-header">
-            <h1>📓 DEATH NOTE 📓</h1>
-            <p>The human whose name is written in this note shall die...</p>
+            <h1 class="arabic-title" lang="ar" dir="rtl">أحبك</h1>
+            <p class="love-subtitle">A little place for words that matter.</p>
         </div>
 
         <!-- Add Note Section -->
         <div class="add-section">
-            <h3><i class="fas fa-pen"></i> Write in the Death Note</h3>
+            <h3><i class="fas fa-pen"></i> Leave a message</h3>
             <div class="form-group">
                 <input type="text" id="noteTitle" placeholder="Title / Name">
             </div>
@@ -350,14 +394,14 @@
                 <textarea id="noteBody" placeholder="Write the details here..."></textarea>
             </div>
             <button class="btn-add" id="addNoteBtn">
-                <i class="fas fa-skull"></i> Write in Death Note
+                <i class="fas fa-heart"></i> Save message
             </button>
         </div>
 
         <!-- Notes List -->
         <div class="notes-section">
             <div class="notes-header">
-                <h3><i class="fas fa-list"></i> The Death List</h3>
+                <h3><i class="fas fa-heart"></i> Little memories</h3>
                 <button class="btn-delete-all" id="deleteAllBtn">
                     <i class="fas fa-trash-alt"></i> Remove All
                 </button>
@@ -373,11 +417,11 @@
 
     <script>
         // ========== LOGIN CHECK ==========
-        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+        if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') {
             window.location.href = 'whale/';
         }
 
-        // ========== DEATH NOTE DATA ==========
+        // ========== LOVE NOTE DATA ==========
         let deathNotes = JSON.parse(sessionStorage.getItem('deathNotes')) || [];
 
         function saveNotes() {
@@ -396,7 +440,7 @@
             const container = document.getElementById('notesContainer');
             
             if (deathNotes.length === 0) {
-                container.innerHTML = '<div class="empty-message"><i class="fas fa-book"></i><p>The Death Note is empty... Who will be next?</p></div>';
+                container.innerHTML = '<div class="empty-message"><i class="fas fa-book"></i><p>Nothing here yet. Leave a little message.</p></div>';
                 return;
             }
 
@@ -465,7 +509,7 @@
         }
 
         function deleteNote(id) {
-            if (confirm('Remove this from the Death Note?')) {
+            if (confirm('Remove this message?')) {
                 deathNotes = deathNotes.filter(n => n.id !== id);
                 saveNotes();
             }
@@ -501,7 +545,7 @@
         }
 
         function deleteAllNotes() {
-            if (confirm('⚠️ THIS CANNOT BE UNDONE! ⚠️\n\nDelete ALL entries from the Death Note?')) {
+            if (confirm('⚠️ THIS CANNOT BE UNDONE! ⚠️\n\nDelete ALL saved messages?')) {
                 deathNotes = [];
                 saveNotes();
             }
@@ -509,7 +553,7 @@
 
         // ========== LOGOUT ==========
         function logout() {
-            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('isPlutoLoggedIn');
             window.location.href = 'whale/';
         }
 
