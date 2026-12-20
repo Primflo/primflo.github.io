@@ -72,6 +72,7 @@
         <nav>
             <a href="index.html" class="active">Home</a>
             <a href="services.html">Services</a>
+            <a href="#eye-observation">Observation</a>
             <a href="skills.html">Skills</a>
             <a href="education.html">Education</a>
             <a href="experience.html">Experience</a>
@@ -103,6 +104,34 @@
         </div>
     </section>
 
+    <section class="eye-observation" id="eye-observation" aria-labelledby="eye-observation-title">
+        <div class="eye-observation-inner">
+            <div class="eye-observation-heading">
+                <span class="eye-kicker">OBSERVATION / 001</span>
+                <h2 id="eye-observation-title">A closer look<span>.</span></h2>
+                <p>An experiment in attention, perception, and detail.</p>
+            </div>
+            <div class="eye-frame">
+                <video
+                    class="eye-loop"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    aria-label="Looping close-up video of eyes blinking and moving naturally"
+                >
+                    <source src="assets/video/eye-loop.mp4" type="video/mp4">
+                    Your browser does not support HTML video.
+                </video>
+            </div>
+            <div class="eye-caption">
+                <span>LIVE STUDY</span>
+                <span>BLINK / GAZE / PERCEPTION</span>
+            </div>
+        </div>
+    </section>
+
     <div id="imageModal" class="modal">
         <div class="modal-content">
             <span class="close-modal">&times;</span>
@@ -122,6 +151,14 @@
         return;
     }
     
+    // Keep the eye study moving when the browser permits autoplay.
+    const eyeLoop = document.querySelector('.eye-loop');
+    if (eyeLoop && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        eyeLoop.play().catch(function() {
+            // Native controls are intentionally omitted; playback can begin after browser policy allows it.
+        });
+    }
+
     // Show content after login
     setTimeout(function() {
         loadingScreen.classList.add('hide');
