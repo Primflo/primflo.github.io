@@ -50,6 +50,15 @@
             font-size: clamp(2rem,5vw,3.2rem); line-height: 1.4;
             text-shadow: 0 2px 12px rgba(0,0,0,.9), 0 0 16px rgba(220,53,69,.65);
         }
+        .music-control {
+            border: 0; background: transparent; padding: 0 4px; cursor: pointer;
+            transition: text-shadow .2s ease, transform .2s ease;
+        }
+        .music-control:hover, .music-control[aria-pressed="true"] {
+            text-shadow: 0 0 12px #ff0000, 0 0 28px rgba(220,53,69,.95);
+            transform: scale(1.04);
+        }
+        .music-control:focus-visible { outline: 1px solid #dc3545; outline-offset: 5px; border-radius: 5px; }
         .t-wallpaper img {
             display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
             transform: scale(1); transform-origin: center; transition: transform .12s ease-out;
@@ -139,8 +148,8 @@
         <section class="t-wallpaper" aria-label="Full-page wallpaper with music and scroll zoom">
             <img id="wallpaperImage" src="../assets/video/Screenshot%20From%202026-12-20%2022-18-28.png" alt="Wallpaper image">
             <div class="wallpaper-topline">
-                <a href="#" class="prim-control" id="primControl" aria-label="Click to play or pause music; double-click to return home">Prim</a>
-                <h1 class="arabic-title" lang="ar" dir="rtl">أحبك</h1>
+                <a href="../index.html" class="prim-control" id="primControl" aria-label="Return to home">Prim</a>
+                <button type="button" class="arabic-title music-control" id="musicControl" lang="ar" dir="rtl" aria-label="Play or pause background music" aria-pressed="false">أحبك</button>
             </div>
             <div class="music-status" id="musicStatus" aria-live="polite">MUSIC PAUSED</div>
         </section>
@@ -181,9 +190,9 @@
             setZoom(zoom + (event.deltaY < 0 ? 0.15 : -0.15));
         }, { passive: false });
         const audio = document.getElementById('backgroundMusic');
-        const primControl = document.getElementById('primControl');
+        const musicControl = document.getElementById('musicControl');
         const musicStatus = document.getElementById('musicStatus');
-        let clickTimer, statusTimer;
+        let statusTimer;
         function showMusicStatus(message) {
             musicStatus.textContent = message;
             musicStatus.classList.add('visible');
@@ -196,13 +205,9 @@
                 catch (error) { showMusicStatus('MUSIC COULD NOT PLAY'); }
             } else { audio.pause(); showMusicStatus('MUSIC PAUSED'); }
         }
-        primControl.addEventListener('click', event => {
-            event.preventDefault(); clearTimeout(clickTimer);
-            clickTimer = setTimeout(toggleMusic, 260);
-        });
-        primControl.addEventListener('dblclick', event => {
-            event.preventDefault(); clearTimeout(clickTimer); window.location.href = '../index.html';
-        });
+        musicControl.addEventListener('click', toggleMusic);
+        audio.addEventListener('play', () => musicControl.setAttribute('aria-pressed', 'true'));
+        audio.addEventListener('pause', () => musicControl.setAttribute('aria-pressed', 'false'));
 
         let deathNotes = JSON.parse(sessionStorage.getItem('deathNotes')) || [];
         function saveNotes() {
