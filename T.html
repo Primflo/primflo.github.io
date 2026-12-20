@@ -10,7 +10,25 @@
         .wallpaper-page { position: fixed; inset: 0; width: 100vw; height: 100vh; min-height: 100vh; padding: 0; margin: 0; overflow: hidden; background: #000; }
         .wallpaper-page img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
         .wallpaper-page::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.22), transparent 24%, transparent 76%, rgba(0,0,0,.18)); }
-        header { margin-top: 0; }
+        header {
+            margin-top: 0;
+            padding: 1.6rem 3rem;
+            background: transparent;
+            border: 0;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            pointer-events: none;
+        }
+        header .logo {
+            pointer-events: auto;
+            color: #b74b4b;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, .75);
+        }
+        header nav,
+        header .hamburger { display: none !important; }
+        @media (max-width: 600px) {
+            header { padding: 1.4rem 2rem; }
+        }
     </style>
 </head>
 <body>
@@ -41,29 +59,6 @@
         if (sessionStorage.getItem('isLoggedIn') !== 'true') {
             window.location.href = 'whale/';
         }
-        if (sessionStorage.getItem('isAdmin') === 'true') {
-            document.getElementById('adminLink').style.display = 'inline-block';
-        }
-
-        const logoutBtn = document.getElementById('logoutBtn');
-        logoutBtn.addEventListener('click', function(event) {
-            event.preventDefault();
-            sessionStorage.removeItem('isLoggedIn');
-            sessionStorage.removeItem('isAdmin');
-            window.location.href = 'whale/';
-        });
-
-        const hamburger = document.querySelector('.hamburger');
-        const nav = document.querySelector('nav');
-        if (window.innerWidth <= 995) hamburger.style.display = 'block';
-        hamburger.addEventListener('click', function() { nav.classList.toggle('active'); });
-        window.addEventListener('resize', function() {
-            if (window.innerWidth > 995) { hamburger.style.display = 'none'; nav.classList.remove('active'); }
-            else hamburger.style.display = 'block';
-        });
-        document.querySelectorAll('nav a').forEach(function(link) {
-            link.addEventListener('click', function() { nav.classList.remove('active'); });
-        });
     </script>
 </body>
 </html>
