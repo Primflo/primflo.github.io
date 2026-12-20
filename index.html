@@ -73,6 +73,7 @@
             <a href="index.html" class="active">Home</a>
             <a href="services.html">Services</a>
             <a href="#eye-observation">Observation</a>
+            <a href="#ascii-observation">ASCII Study</a>
             <a href="skills.html">Skills</a>
             <a href="education.html">Education</a>
             <a href="experience.html">Experience</a>
@@ -132,6 +133,21 @@
         </div>
     </section>
 
+    <section class="ascii-observation" id="ascii-observation" aria-labelledby="ascii-observation-title">
+        <div class="ascii-observation-inner">
+            <div class="ascii-heading">
+                <span class="eye-kicker">ASCII EXPERIMENT / 002</span>
+                <h2 id="ascii-observation-title">A second perspective<span>.</span></h2>
+                <p>One image, translated into characters — with a blink between frames.</p>
+            </div>
+            <div class="ascii-table" aria-label="Animated ASCII eye artwork">
+                <div class="ascii-table-top"><span>PRIMFLO / ASCII VISION</span><span class="ascii-live"><i></i> FRAME LOOP</span></div>
+                <pre class="ascii-art" id="ascii-art" aria-live="off">Loading ASCII image...</pre>
+                <div class="ascii-table-bottom"><span>OBSERVE → INTERPRET</span><span id="ascii-frame-label">EYES OPEN</span></div>
+            </div>
+        </div>
+    </section>
+
     <div id="imageModal" class="modal">
         <div class="modal-content">
             <span class="close-modal">&times;</span>
@@ -157,6 +173,28 @@
         eyeLoop.play().catch(function() {
             // Native controls are intentionally omitted; playback can begin after browser policy allows it.
         });
+    }
+
+    // Load the two ASCII frames generated from the uploaded eye reference.
+    const asciiArt = document.getElementById('ascii-art');
+    const asciiLabel = document.getElementById('ascii-frame-label');
+    if (asciiArt && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        Promise.all([
+            fetch('assets/ascii/eyes-open.txt').then(r => r.text()),
+            fetch('assets/ascii/eyes-closed.txt').then(r => r.text())
+        ]).then(function(frames) {
+            let isClosed = false;
+            asciiArt.textContent = frames[0];
+            window.setInterval(function() {
+                isClosed = !isClosed;
+                asciiArt.textContent = frames[isClosed ? 1 : 0];
+                asciiLabel.textContent = isClosed ? 'BLINK' : 'EYES OPEN';
+            }, 240);
+        }).catch(function() {
+            asciiArt.textContent = 'ASCII FRAME UNAVAILABLE';
+        });
+    } else if (asciiArt) {
+        fetch('assets/ascii/eyes-open.txt').then(r => r.text()).then(t => { asciiArt.textContent = t; });
     }
 
     // Show content after login
