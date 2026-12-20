@@ -440,3 +440,62 @@ span { color: #b74b4b; }
         height: 70vh;
     }
 }
+
+/* PRIMFLO identity system — homepage */
+:root{--pf-line:rgba(180,205,198,.16);--pf-text:#e8e7dc;--pf-muted:#98a6a3;--pf-accent:#83b5a8;--pf-warm:#d8cbb2}
+body{background:#090e12;color:var(--pf-text)}
+header{margin-top:0;padding:1.5rem 7%;background:rgba(9,14,18,.86);border-bottom:1px solid var(--pf-line);backdrop-filter:blur(18px)}
+.logo{color:var(--pf-accent);font-family:monospace;letter-spacing:.08em}
+nav a{font-size:1.35rem;color:#c4ceca;margin-left:2rem;border-bottom:1px solid transparent}
+nav a:hover,nav a.active{color:var(--pf-accent);border-bottom-color:var(--pf-accent)}
+#logoutBtn{color:#c58d83}
+.prim-hero{min-height:92vh;padding:15rem 9% 9rem;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:8rem;background:radial-gradient(ellipse at 78% 42%,rgba(71,111,101,.14),transparent 38%),linear-gradient(135deg,#0a1115,#0b1216 55%,#10191d)}
+.prim-hero-copy{max-width:760px}
+.prim-eyebrow,.prim-index,.prim-section-label,.prim-card-top,.prim-portrait-note,.prim-coordinate,.prim-research-no,.prim-research-state{font-family:monospace;letter-spacing:.16em;font-size:1.05rem;color:var(--pf-muted)}
+.prim-eyebrow{display:flex;align-items:center;gap:1rem;color:var(--pf-accent)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--pf-accent);box-shadow:0 0 12px var(--pf-accent)}
+.prim-index{margin:3.4rem 0 1.8rem}
+.prim-hero h1{font-size:clamp(5.2rem,8vw,10rem);line-height:.98;letter-spacing:-.065em;font-weight:500;color:var(--pf-text)}
+.prim-hero h1 span,.prim-manifesto h2 span,.prim-section-head h2 span{color:var(--pf-accent)}
+.prim-intro{max-width:590px;margin-top:2.6rem;color:#aebbb7;font-size:1.7rem;line-height:1.9}
+.prim-process{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:3.2rem;font:1.05rem monospace;letter-spacing:.08em;color:#d3d8d0}
+.prim-process i{font-style:normal;color:var(--pf-accent)}
+.prim-actions{display:flex;align-items:center;gap:2.8rem;margin-top:4rem}
+.prim-button{display:inline-flex;align-items:center;gap:2rem;padding:1.35rem 1.8rem;font-size:1.35rem;letter-spacing:.04em}
+.prim-button-main{background:var(--pf-accent);color:#07100f;border:1px solid var(--pf-accent);transition:.25s}
+.prim-button-main:hover{background:transparent;color:var(--pf-accent);transform:translateY(-3px)}
+.prim-button-main span{color:inherit}
+.prim-text-link{font-size:1.35rem;color:var(--pf-warm);border-bottom:1px solid rgba(216,203,178,.4);padding-bottom:.5rem}
+.prim-portrait-wrap{position:relative;width:min(100%,410px);justify-self:center}
+.prim-portrait-frame{padding:1rem;border:1px solid rgba(131,181,168,.42);background:rgba(255,255,255,.025);box-shadow:2rem 2rem 0 rgba(131,181,168,.045)}
+.prim-portrait-frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.65) contrast(1.05)}
+.prim-portrait-note{display:flex;justify-content:space-between;margin-top:1.4rem;font-size:.9rem}
+.prim-coordinate{position:absolute;right:-5rem;top:10%;writing-mode:vertical-rl;line-height:1.8;font-size:.9rem}
+.prim-manifesto,.prim-work-section,.prim-research-section{padding:9rem 9%;border-top:1px solid var(--pf-line)}
+.prim-manifesto{display:grid;grid-template-columns:.6fr 1.4fr;gap:6rem;background:#0c1418}
+.prim-manifesto-copy{max-width:800px}
+.prim-manifesto h2,.prim-section-head h2{font-size:clamp(3.2rem,5vw,5.8rem);line-height:1.12;letter-spacing:-.04em;font-weight:500}
+.prim-manifesto p{max-width:670px;margin-top:2rem;font-size:1.6rem;line-height:1.9;color:var(--pf-muted)}
+.prim-section-head{display:flex;justify-content:space-between;align-items:end;gap:3rem;margin-bottom:4rem}
+.prim-section-head h2{margin-top:1.3rem}
+.prim-section-head>p{max-width:280px;color:var(--pf-muted);font-size:1.35rem;line-height:1.8}
+.prim-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.prim-project-card{position:relative;min-height:340px;padding:2.5rem;background:linear-gradient(145deg,rgba(20,32,37,.95),rgba(13,21,25,.95));border:1px solid var(--pf-line);transition:.25s}
+.prim-project-card:hover{transform:translateY(-5px);border-color:rgba(131,181,168,.5)}
+.prim-project-feature{background:linear-gradient(145deg,rgba(26,43,45,.9),rgba(13,21,25,.95))}
+.prim-card-top{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem}
+.prim-project-symbol{margin:3.3rem 0 1.5rem;font-size:3.2rem;color:var(--pf-accent)}
+.prim-project-card h3,.prim-research-grid h3{font-size:2.1rem;font-weight:500;color:var(--pf-text)}
+.prim-project-card p,.prim-research-grid p{margin-top:1.2rem;color:var(--pf-muted);font-size:1.35rem;line-height:1.8}
+.prim-tags{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.prim-tags span{padding:.55rem .8rem;border:1px solid var(--pf-line);color:#c0cbc6;font:1rem monospace}
+.prim-card-status,.prim-card-link{display:inline-block;margin-top:2.2rem;color:var(--pf-accent);font:1rem monospace;letter-spacing:.08em}
+.prim-research-section{background:#0c1418}
+.prim-research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--pf-line);border-bottom:1px solid var(--pf-line)}
+.prim-research-grid article{padding:2.8rem 2.5rem;border-right:1px solid var(--pf-line)}
+.prim-research-grid article:last-child{border-right:0}
+.prim-research-no{display:block;margin-bottom:3rem;color:var(--pf-accent)}
+.prim-research-state{display:inline-block;margin-top:2rem;color:var(--pf-accent);font-size:.9rem}
+@media(max-width:995px){.prim-hero{grid-template-columns:1fr;gap:5rem;padding-top:13rem}.prim-portrait-wrap{width:min(75%,360px)}.prim-coordinate{right:-3rem}.prim-project-grid{grid-template-columns:1fr 1fr}.prim-manifesto{grid-template-columns:1fr;gap:2rem}}
+@media(max-width:650px){header{padding:1.3rem 5%}.prim-hero{padding:12rem 7% 7rem}.prim-hero h1{font-size:5.8rem}.prim-process{gap:.65rem;font-size:.85rem}.prim-actions{gap:1.8rem;flex-wrap:wrap}.prim-manifesto,.prim-work-section,.prim-research-section{padding:6rem 7%}.prim-section-head{display:block}.prim-section-head>p{margin-top:1.5rem}.prim-project-grid,.prim-research-grid{grid-template-columns:1fr}.prim-research-grid article{border-right:0;border-bottom:1px solid var(--pf-line);padding:2.5rem 0}.prim-research-grid article:last-child{border-bottom:0}.prim-portrait-wrap{width:78%}.prim-coordinate{right:-2.8rem}}
+@media(prefers-reduced-motion:reduce){.prim-project-card,.prim-button-main{transition:none}}
