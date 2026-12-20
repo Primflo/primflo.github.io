@@ -12,3 +12,56 @@ body.vision-mode .vision-hud{display:block}body.vision-mode .topline,body.vision
 @keyframes waveDrift{to{background-position:300px 0}}
 @media(max-width:850px){.vision-layout{grid-template-columns:1fr 1.3fr;gap:14px}.vision-core{grid-column:2;grid-row:1/3}.vision-transcript{grid-column:1;grid-row:1}.vision-system{grid-column:1;grid-row:2;margin-top:0}.vision-bottom{grid-template-columns:1fr}.vision-now{display:none}.vision-links{justify-content:center;padding:6px}}
 @media(max-width:600px){.top-actions{gap:6px}.mode-toggle{font-size:8px;padding:8px}.vision-head{gap:8px}.vision-brand strong{font-size:14px;letter-spacing:3px}.vision-tools{display:none}.vision-layout{display:flex;flex-direction:column;gap:12px;padding:12px 0}.vision-core{order:0;width:100%;height:310px}.vision-core>img{height:270px}.vision-rings{width:245px;height:245px}.vision-particles{width:285px;height:285px}.vision-transcript{order:1;width:100%;margin:0}.vision-system{order:2;width:100%;margin:0}.vision-system .vision-model{display:none}.vision-bottom{padding-top:12px}.vision-links{gap:18px}.vision-hud{padding-top:14px}}
+
+
+/* Prim-only clean Vision interface */
+body{background:#08090c;color:#e9e7e7}
+body:before{background:radial-gradient(ellipse at 50% 38%,#5b10152b,transparent 48%),#08090c}
+.ambient,.scanlines,.topbar,.topline,.stage,.bottom-grid{display:none!important}
+.prim-shell{max-width:1480px;min-height:100vh;margin:auto;padding:0 5vw;display:flex;flex-direction:column}
+.prim-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.prim-wordmark{font:700 25px var(--display);letter-spacing:3px;color:#f2eeee;text-decoration:none}.prim-wordmark span,.vision-brand strong span{color:#ff4038}
+.prim-header-right{display:flex;align-items:center;gap:24px;color:#9b9292;font-size:9px;letter-spacing:1.2px}
+.prim-online{display:flex;align-items:center;gap:8px}.prim-online i{width:6px;height:6px;border-radius:50%;background:#7bd6a4;box-shadow:0 0 10px #7bd6a4}
+.prim-clock{font-size:13px;color:#ddd4d3}.prim-disconnect{background:none;border:1px solid #ffffff20;color:#c7bdbc;padding:9px 12px;font:9px var(--mono);cursor:pointer}
+.prim-disconnect:hover{border-color:#ff4038;color:#ff7770}
+body.vision-mode .vision-hud{display:block;flex:1;min-height:0;padding:22px 0 12px}
+body.vision-mode .vision-head{border-bottom:1px solid #ffffff12;padding:2px 0 14px}
+body.vision-mode .vision-brand strong{font:700 15px var(--display);letter-spacing:4px;color:#f3eeee}
+body.vision-mode .vision-brand small{color:#817779}
+body.vision-mode .vision-meta{text-align:right;color:#d5caca;font:500 10px var(--mono);letter-spacing:1px}
+body.vision-mode .vision-meta small{color:#766c6d}
+body.vision-mode .vision-layout{min-height:450px;grid-template-columns:minmax(190px,1fr) minmax(320px,1.5fr) minmax(190px,1fr);gap:28px}
+body.vision-mode .vision-transcript,body.vision-mode .vision-system{background:rgba(15,13,15,.72);border:1px solid #ffffff17;box-shadow:0 14px 40px #0003;border-radius:3px}
+body.vision-mode .vision-card-title{color:#bcb0b0;border-bottom-color:#ffffff12}
+body.vision-mode .vision-card-title span{color:#ff625b}
+body.vision-mode .vision-transcript p{color:#d0c6c6;line-height:2}
+body.vision-mode .transcript-hint{border-top-color:#ffffff12;color:#807475}
+body.vision-mode .vision-core{height:400px}
+body.vision-mode .vision-core:before{width:300px;height:300px;background:radial-gradient(circle,#ff25258a 0%,#ff171744 34%,#ff10101c 57%,transparent 73%);filter:blur(28px);animation:neonCorePulse 3s ease-in-out infinite}
+body.vision-mode .vision-core>img{filter:drop-shadow(0 0 12px #ff3434) drop-shadow(0 0 28px #ff2020c9) drop-shadow(0 0 58px #ff101080);animation:orbFloat 5s ease-in-out infinite}
+body.vision-mode .vision-rings{border-color:#ff40382b;box-shadow:0 0 42px #ff1c1c0c,inset 0 0 42px #ff1c1c0c}
+body.vision-mode .vision-rings:before{border-color:#ff40382e}
+body.vision-mode .vision-rings:after{border-color:#ff40381b transparent #ff40384a transparent}
+body.vision-mode .vision-core-status{bottom:8px;color:#e8aaa7}
+body.vision-mode .vision-core-status i{background:#ff514a;box-shadow:0 0 10px #ff514a}
+body.vision-mode .vision-bottom{grid-template-columns:110px minmax(200px,1fr) auto;border-top:1px solid #ffffff12;padding-top:15px}
+body.vision-mode #visionCommandForm{background:#111014;border:1px solid #ffffff20;border-radius:4px;padding:10px 14px}
+body.vision-mode #visionCommandForm input{color:#f1e9e8}
+body.vision-mode #visionCommandForm input::placeholder{color:#766d6e}
+body.vision-mode #visionCommandForm button{color:#ff625b}
+body.vision-mode .vision-now{color:#827879}
+body.vision-mode .vision-now b{color:#e4b1ad}
+body.vision-mode .vision-links{gap:18px}
+body.vision-mode .vision-links a{color:#b9aaaa;letter-spacing:1px}
+.prim-module{display:grid;grid-template-columns:28px 1fr;gap:5px 9px;padding:15px 14px;text-decoration:none;color:#e5dddd;border-bottom:1px solid #ffffff10}
+.prim-module>span{grid-row:span 2;color:#ff625b;font-size:9px;padding-top:2px}
+.prim-module b{font-size:10px;letter-spacing:1px;font-weight:500}
+.prim-module small{font-size:8px;color:#827576;letter-spacing:.8px}
+.prim-module:hover{background:#ffffff06}
+body.vision-mode .vision-model{border-top-color:#ffffff12}
+body.vision-mode .vision-model small{color:#827576}
+body.vision-mode .vision-model b{color:#c8b9b8;font-weight:400;letter-spacing:.5px}
+.prim-footer{display:flex;justify-content:space-between;padding:16px 0 20px;border-top:1px solid #ffffff0c;color:#716869;font-size:8px;letter-spacing:1px}
+@media(max-width:850px){.prim-shell{padding:0 22px}body.vision-mode .vision-layout{grid-template-columns:1fr 1.2fr;gap:14px}body.vision-mode .vision-core{grid-column:2;grid-row:1/3}body.vision-mode .vision-transcript{grid-column:1;grid-row:1}body.vision-mode .vision-system{grid-column:1;grid-row:2;margin-top:0}}
+@media(max-width:600px){.prim-shell{padding:0 15px}.prim-header{height:62px}.prim-header-right{gap:12px}.prim-online{display:none}.prim-disconnect{padding:8px;font-size:8px}body.vision-mode .vision-layout{display:flex;flex-direction:column;gap:12px;padding:15px 0}body.vision-mode .vision-core{order:0;width:100%;height:300px}body.vision-mode .vision-core>img{height:260px}body.vision-mode .vision-rings{width:240px;height:240px}body.vision-mode .vision-particles{width:280px;height:280px}body.vision-mode .vision-transcript{order:1;width:100%;margin:0}body.vision-mode .vision-system{order:2;width:100%;margin:0}body.vision-mode .vision-bottom{grid-template-columns:1fr;gap:12px}body.vision-mode .vision-now{display:none}body.vision-mode .vision-links{justify-content:center}.prim-footer{font-size:7px;gap:10px}}
