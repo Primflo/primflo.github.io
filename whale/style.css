@@ -183,50 +183,73 @@ body {
     .wrapper h1 { font-size: 1.7rem; }
 }
 
-/* Mobile video framing: show the complete video instead of cropping it. */
+
+/* Mobile viewport fix: size the video against the real visible viewport. */
 @media (max-width: 600px) {
     html, body {
+        position: fixed;
+        inset: 0;
         width: 100%;
         height: 100%;
         min-height: 100%;
+        margin: 0;
         overflow: hidden;
         background: #000;
     }
-    body {
-        min-height: 100vh;
-        min-height: 100dvh;
-    }
+
     #bgVideo {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: center center;
+        position: fixed !important;
+        inset: 0 !important;
+        display: block;
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-width: none;
+        max-height: none;
+        object-fit: contain !important;
+        object-position: 50% 50% !important;
         background: #000;
+        z-index: 0;
     }
+
     #whale {
         position: fixed;
         inset: 0;
-        width: 100%;
-        height: 100%;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
         pointer-events: none;
+        z-index: 1;
     }
+
     #whale svg {
         width: 100%;
         height: 100%;
     }
+
     .wrapper {
+        position: fixed;
+        top: 50%;
+        left: 50%;
         width: min(320px, calc(100vw - 32px));
         max-width: calc(100vw - 32px);
+        max-height: calc(100vh - 24px);
         max-height: calc(100dvh - 24px);
         overflow-y: auto;
-        padding: clamp(20px, 6vw, 28px) clamp(18px, 5vw, 22px);
+        overscroll-behavior: contain;
+        padding: clamp(18px, 5.5vw, 26px) clamp(16px, 5vw, 22px);
+        transform: translate(-50%, -50%);
+    }
+
+    .wrapper:hover {
+        transform: translate(-50%, -50%);
     }
 }
+
 @media (max-width: 360px) {
-    .wrapper { padding: 18px 16px; }
-    .whale-icon { font-size: 3rem; margin-bottom: 6px; }
-    .wrapper h1 { font-size: 1.5rem; margin-bottom: 20px; }
-    .input-box { margin: 16px 0; }
+    .wrapper { padding: 16px 14px; }
+    .whale-icon { font-size: 2.8rem; margin-bottom: 5px; }
+    .wrapper h1 { font-size: 1.45rem; margin-bottom: 16px; }
+    .input-box { margin: 14px 0; }
 }
+
