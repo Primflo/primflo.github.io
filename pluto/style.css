@@ -1,191 +1,71 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-
-html, body {
-    height: 100%;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-}
-
+/* Pluto login — responsive from compact phones to wide desktops */
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; }
 body {
-    position: relative;
-    overflow: hidden;
-    background: #050505;
+  position: relative; display: grid; place-items: center;
+  min-height: 100vh; min-height: 100svh; min-height: 100dvh;
+  width: 100%; margin: 0; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow-x: hidden; overflow-y: auto; background: #050505;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
-
-/* Full-screen eye video */
 #bgVideo {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    z-index: 0;
+  position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; pointer-events: none;
 }
-
-/* Light transparent login card — keep the eye visible */
 .wrapper {
-    position: absolute;
-    z-index: 10;
-    width: 320px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: rgba(5, 5, 5, 0.24);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
-    border: 1px solid rgba(220, 53, 69, 0.68);
-    border-radius: 28px;
-    padding: 30px 26px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22), 0 0 20px rgba(220, 53, 69, 0.18);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative; z-index: 2; width: min(100%, 390px);
+  max-height: calc(100dvh - 32px); overflow-y: auto;
+  margin: auto; padding: clamp(22px, 5vw, 34px) clamp(18px, 5vw, 30px);
+  background: rgba(5,5,5,.34); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(220,53,69,.72); border-radius: 26px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.3), 0 0 24px rgba(220,53,69,.2);
+  transition: border-color .3s ease, box-shadow .3s ease;
 }
-
-.wrapper:hover {
-    border-color: #dc3545;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), 0 0 24px rgba(220, 53, 69, 0.28);
-}
-
-.pluto-icon {
-    text-align: center;
-    font-size: 3.6rem;
-    margin-bottom: 8px;
-    filter: drop-shadow(0 0 8px rgba(220, 53, 69, 0.7));
-    animation: gentleFloat 2s ease-in-out infinite;
-}
-
-@keyframes gentleFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-}
-
+.wrapper:hover { border-color: #dc3545; box-shadow: 0 12px 44px rgba(0,0,0,.34), 0 0 28px rgba(220,53,69,.3); }
+.pluto-icon { text-align:center; font-size:clamp(2.6rem, 9vw, 3.6rem); margin-bottom:8px; filter:drop-shadow(0 0 8px rgba(220,53,69,.7)); animation:gentleFloat 2s ease-in-out infinite; }
+@keyframes gentleFloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-5px) } }
 .wrapper h1 {
-    font-size: 1.85rem;
-    text-align: center;
-    background: linear-gradient(125deg, #ffd0d0, #ff626f, #b00020);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin-bottom: 25px;
-    font-weight: 600;
-    text-shadow: 0 0 18px rgba(220, 53, 69, 0.2);
+  margin: 0 0 24px; text-align:center; font-size:clamp(1.55rem, 6vw, 1.9rem);
+  font-weight:600; background:linear-gradient(125deg,#ffd0d0,#ff626f,#b00020);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
 }
-
-.input-box {
-    position: relative;
-    width: 100%;
-    height: 50px;
-    margin: 20px 0;
-}
-
+.input-box { position:relative; width:100%; height:52px; margin:17px 0; }
 .input-box input {
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.34);
-    border: 1.5px solid rgba(255, 120, 130, 0.58);
-    border-radius: 50px;
-    font-size: 1rem;
-    color: #fff;
-    padding: 0 50px 0 22px;
-    transition: all 0.25s;
+  display:block; width:100%; height:100%; min-width:0; padding:0 50px 0 20px;
+  border:1.5px solid rgba(255,120,130,.58); border-radius:50px;
+  background:rgba(0,0,0,.48); color:#fff; font-size:16px;
 }
-
-.input-box input:focus {
-    border-color: #ff5364;
-    outline: none;
-    background: rgba(0, 0, 0, 0.5);
-    box-shadow: 0 0 12px rgba(220, 53, 69, 0.35);
-}
-
-.input-box input::placeholder {
-    color: rgba(255, 235, 238, 0.78);
-}
-
-.input-box i {
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 1.4rem;
-    color: #ff6875;
-}
-
+.input-box input:focus { outline:none; border-color:#ff5364; background:rgba(0,0,0,.62); box-shadow:0 0 12px rgba(220,53,69,.35); }
+.input-box input::placeholder { color:rgba(255,235,238,.82); }
+.input-box i { position:absolute; right:19px; top:50%; transform:translateY(-50%); font-size:1.35rem; color:#ff6875; pointer-events:none; }
 .btn {
-    width: 100%;
-    height: 48px;
-    background: rgba(139, 0, 0, 0.78);
-    border: 1px solid rgba(255, 130, 140, 0.6);
-    border-radius: 60px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: white;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    margin-top: 10px;
-    box-shadow: 0 5px 16px rgba(100, 0, 0, 0.22);
+  display:block; width:100%; min-height:50px; margin-top:12px; padding:10px 16px;
+  border:1px solid rgba(255,130,140,.65); border-radius:60px;
+  background:rgba(139,0,0,.84); color:#fff; font-size:1rem; font-weight:600;
+  cursor:pointer; box-shadow:0 5px 16px rgba(100,0,0,.22); transition:background .2s, box-shadow .2s;
 }
-
-.btn:hover {
-    background: rgba(220, 53, 69, 0.9);
-    transform: scale(0.98);
+.btn:hover, .btn:focus-visible { background:rgba(220,53,69,.95); box-shadow:0 0 18px rgba(220,53,69,.38); }
+.btn:focus-visible, .input-box input:focus-visible { outline:2px solid #ff9aa4; outline-offset:3px; }
+.error-message { display:none; margin-top:16px; padding:9px 12px; border-radius:12px; background:rgba(0,0,0,.62); color:#ffd4d8; text-align:center; font-size:.9rem; overflow-wrap:anywhere; }
+.wrapper.shake { animation:loginShake .28s ease; }
+@keyframes loginShake { 0%,100% { translate:0 0 } 25% { translate:5px 0 } 75% { translate:-5px 0 } }
+@media (max-width: 380px) {
+  body { padding:12px; }
+  .wrapper { width:100%; border-radius:20px; padding:22px 18px; }
+  .wrapper h1 { margin-bottom:19px; }
+  .input-box { margin:14px 0; height:50px; }
 }
-
-.error-message {
-    color: #ffd4d8;
-    text-align: center;
-    margin-top: 16px;
-    font-size: 0.85rem;
-    background: rgba(0, 0, 0, 0.42);
-    padding: 8px;
-    border-radius: 60px;
-    display: none;
+@media (max-height: 520px) and (orientation: landscape) {
+  body { place-items:start center; }
+  .wrapper { margin:12px auto; max-height:none; }
+  .pluto-icon { font-size:2.2rem; margin-bottom:2px; }
+  .wrapper h1 { margin-bottom:12px; }
+  .input-box { margin:10px 0; height:46px; }
 }
-
-@media (max-width: 480px) {
-    .wrapper { width: min(290px, calc(100vw - 36px)); padding: 26px 22px; }
-    .pluto-icon { font-size: 3.2rem; }
-    .wrapper h1 { font-size: 1.65rem; }
+@media (min-width: 900px) {
+  .wrapper { width:min(420px, calc(100vw - 48px)); padding:36px 34px; }
 }
-
-
-/* Mobile and short-screen layout */
-html { min-height: 100%; }
-body { min-height: 100svh; min-height: 100dvh; }
-.wrapper {
-    width: min(380px, calc(100vw - 32px));
-    max-height: calc(100dvh - 32px);
-    overflow-y: auto;
-    padding: clamp(22px, 5vw, 30px) clamp(18px, 5vw, 26px);
-}
-.input-box { min-height: 50px; }
-.input-box input { min-width: 0; }
-.btn { min-height: 48px; }
-@media (max-width: 600px) {
-    #bgVideo { object-position: center; }
-    .wrapper {
-        width: calc(100vw - 32px);
-        max-width: 360px;
-        border-radius: 22px;
-        padding: 24px 20px;
-    }
-    .wrapper h1 { font-size: clamp(1.45rem, 7vw, 1.8rem); margin-bottom: 20px; }
-    .pluto-icon { font-size: 3rem; }
-    .input-box { margin: 16px 0; }
-    .input-box input { font-size: 16px; }
-}
-@media (max-height: 560px) and (orientation: landscape) {
-    body { overflow-y: auto; }
-    .wrapper {
-        position: relative;
-        top: auto; left: auto;
-        transform: none;
-        margin: 16px auto;
-        max-height: none;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
