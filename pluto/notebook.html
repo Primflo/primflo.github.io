@@ -200,6 +200,55 @@
             .t-wallpaper { height: 72svh; min-height: 230px; }
             .death-note { min-height: auto; }
         }
+
+        /* Final responsive pass: phone, tablet, laptop and wide desktop */
+        html { width:100%; min-width:320px; overflow-x:hidden; }
+        body { width:100%; min-width:320px; min-height:100vh; min-height:100svh; min-height:100dvh; overflow-x:hidden; padding:clamp(8px,2vw,24px); }
+        .death-note { width:min(100%, 1440px); max-width:1440px; min-width:0; margin:0 auto; padding:clamp(12px,2.2vw,30px); }
+        .t-wallpaper { width:100%; height:clamp(320px,72svh,820px); min-height:320px; }
+        .t-wallpaper img { width:100%; height:100%; max-width:100%; object-fit:cover; }
+        .add-section, .notes-section, .note-card, .note-comments { min-width:0; }
+        .form-group input, .form-group textarea, .add-comment input { width:100%; max-width:100%; min-width:0; font-size:16px; }
+        .note-title, .note-body, .comment-item { overflow-wrap:anywhere; word-break:break-word; }
+        .add-comment { display:flex; flex-wrap:wrap; }
+        .add-comment input { flex:1 1 180px; }
+        img, video, iframe { max-width:100%; }
+        @media (max-width: 700px) {
+            body { padding:8px; }
+            .death-note { padding:10px; border-radius:14px; }
+            .t-wallpaper { height:clamp(280px,58svh,560px); min-height:280px; margin-bottom:16px; }
+            .wallpaper-topline { top:clamp(9px,3vw,16px); left:clamp(10px,3vw,18px); right:clamp(10px,3vw,18px); gap:8px; }
+            .arabic-title { font-size:clamp(1.55rem,7vw,2.5rem); }
+            .prim-control { font-size:clamp(1rem,4vw,1.25rem); }
+            .add-section { padding:clamp(12px,3.5vw,18px); margin-bottom:20px; }
+            .notes-header { align-items:flex-start; }
+            .notes-header h3 { font-size:clamp(1.1rem,4.5vw,1.4rem); }
+            .note-card { padding:12px; }
+            .note-title { font-size:clamp(1.05rem,4.5vw,1.25rem); line-height:1.4; }
+            .add-comment { display:grid; grid-template-columns:minmax(0,1fr); }
+            .add-comment input, .add-comment button { width:100%; min-height:44px; font-size:16px; }
+            .note-actions { justify-content:flex-start; flex-wrap:wrap; }
+            .nav-links { display:flex; justify-content:center; flex-wrap:wrap; gap:16px; padding-bottom:max(12px,env(safe-area-inset-bottom)); }
+            .nav-links a { margin:0; padding:6px; }
+        }
+        @media (max-width: 380px) {
+            .death-note { padding:7px; }
+            .t-wallpaper { min-height:250px; height:52svh; }
+            .wallpaper-topline { left:8px; right:8px; }
+            .add-section { padding:11px; }
+            .btn-delete-all { padding:8px 10px; }
+        }
+        @media (min-width: 701px) and (max-width: 1024px) {
+            .death-note { padding:18px; }
+            .t-wallpaper { height:65svh; }
+        }
+        @media (max-height: 520px) and (orientation:landscape) {
+            .t-wallpaper { height:78svh; min-height:220px; }
+            .death-note { min-height:0; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+        }
     </style>
 </head>
 <body>
