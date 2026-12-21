@@ -201,76 +201,19 @@
             .death-note { min-height: auto; }
         }
 
-        /* Image viewer controls and touch-friendly zoom/rotation */
-        .t-wallpaper { touch-action:pan-y; }
-        .t-wallpaper img { touch-action:none; user-select:none; -webkit-user-drag:none; }
-        .image-tools {
-            position:absolute; z-index:6; right:14px; bottom:14px;
-            display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:7px;
-            padding:7px; border:1px solid rgba(220,53,69,.65); border-radius:13px;
-            background:rgba(0,0,0,.72); backdrop-filter:blur(8px);
-        }
-        .image-tools button {
-            display:grid; place-items:center; width:40px; height:40px; padding:0;
-            border:1px solid rgba(220,53,69,.6); border-radius:9px;
-            background:rgba(95,0,0,.72); color:#fff; font-size:1.45rem;
-            line-height:1; cursor:pointer; touch-action:manipulation;
-        }
-        .image-tools button:active { background:#dc3545; }
-        .image-tools button:focus-visible { outline:2px solid #ff9aa4; outline-offset:2px; }
-        @media (max-width:700px) {
-            .image-tools { right:8px; bottom:8px; gap:5px; padding:5px; }
-            .image-tools button { width:36px; height:36px; font-size:1.25rem; }
-        }
-        @media (max-width:380px) {
-            .image-tools { right:6px; bottom:6px; gap:4px; }
-            .image-tools button { width:33px; height:33px; }
-        }
-        /* Final responsive pass: phone, tablet, laptop and wide desktop */
-        html { width:100%; min-width:320px; overflow-x:hidden; }
-        body { width:100%; min-width:320px; min-height:100vh; min-height:100svh; min-height:100dvh; overflow-x:hidden; padding:clamp(8px,2vw,24px); }
-        .death-note { width:min(100%, 1440px); max-width:1440px; min-width:0; margin:0 auto; padding:clamp(12px,2.2vw,30px); }
-        .t-wallpaper { width:100%; height:clamp(320px,72svh,820px); min-height:320px; }
-        .t-wallpaper img { width:100%; height:100%; max-width:100%; object-fit:cover; }
-        .add-section, .notes-section, .note-card, .note-comments { min-width:0; }
-        .form-group input, .form-group textarea, .add-comment input { width:100%; max-width:100%; min-width:0; font-size:16px; }
-        .note-title, .note-body, .comment-item { overflow-wrap:anywhere; word-break:break-word; }
-        .add-comment { display:flex; flex-wrap:wrap; }
-        .add-comment input { flex:1 1 180px; }
-        img, video, iframe { max-width:100%; }
-        @media (max-width: 700px) {
-            body { padding:8px; }
-            .death-note { padding:10px; border-radius:14px; }
-            .t-wallpaper { height:clamp(280px,58svh,560px); min-height:280px; margin-bottom:16px; }
-            .wallpaper-topline { top:clamp(9px,3vw,16px); left:clamp(10px,3vw,18px); right:clamp(10px,3vw,18px); gap:8px; }
-            .arabic-title { font-size:clamp(1.55rem,7vw,2.5rem); }
-            .prim-control { font-size:clamp(1rem,4vw,1.25rem); }
-            .add-section { padding:clamp(12px,3.5vw,18px); margin-bottom:20px; }
-            .notes-header { align-items:flex-start; }
-            .notes-header h3 { font-size:clamp(1.1rem,4.5vw,1.4rem); }
-            .note-card { padding:12px; }
-            .note-title { font-size:clamp(1.05rem,4.5vw,1.25rem); line-height:1.4; }
-            .add-comment { display:grid; grid-template-columns:minmax(0,1fr); }
-            .add-comment input, .add-comment button { width:100%; min-height:44px; font-size:16px; }
-            .note-actions { justify-content:flex-start; flex-wrap:wrap; }
-            .nav-links { display:flex; justify-content:center; flex-wrap:wrap; gap:16px; padding-bottom:max(12px,env(safe-area-inset-bottom)); }
-            .nav-links a { margin:0; padding:6px; }
-        }
-        @media (max-width: 380px) {
-            .death-note { padding:7px; }
-            .t-wallpaper { min-height:250px; height:52svh; }
-            .wallpaper-topline { left:8px; right:8px; }
-            .add-section { padding:11px; }
-            .btn-delete-all { padding:8px 10px; }
-        }
-        @media (min-width: 701px) and (max-width: 1024px) {
-            .death-note { padding:18px; }
-            .t-wallpaper { height:65svh; }
-        }
-        @media (max-height: 520px) and (orientation:landscape) {
-            .t-wallpaper { height:78svh; min-height:220px; }
-            .death-note { min-height:0; }
-        }
+        /* Full-screen image viewer: preserve the complete original image. */
+        html, body { width:100%; height:100%; min-height:100%; margin:0; padding:0; overflow:hidden; background:#000; }
+        body::before, .shinigami-glow { display:none; }
+        .death-note { width:100%; max-width:none; min-height:100dvh; height:100dvh; margin:0; padding:0; border:0; border-radius:0; background:#000; box-shadow:none; animation:none; backdrop-filter:none; }
+        .t-wallpaper { position:fixed; inset:0; width:100vw; height:100dvh; min-height:0; margin:0; padding:0; overflow:hidden; border:0; border-radius:0; background:#000; box-shadow:none; touch-action:none; }
+        .t-wallpaper img { position:absolute; left:50%; top:50%; width:100vw; height:100dvh; max-width:none; object-fit:contain; object-position:center; transform:translate(-50%,-50%) scale(1) rotate(0deg); transform-origin:center; transition:none; touch-action:none; user-select:none; -webkit-user-drag:none; }
+        .wallpaper-topline { top:max(10px,env(safe-area-inset-top)); left:16px; right:16px; justify-content:flex-end; pointer-events:none; }
+        .arabic-title { pointer-events:auto; }
+        .prim-control, .image-tools { display:none !important; }
+        .music-status { bottom:max(18px,env(safe-area-inset-bottom)); }
+        .nav-links { position:fixed; z-index:8; right:14px; bottom:max(12px,env(safe-area-inset-bottom)); margin:0; padding:0; border:0; background:rgba(0,0,0,.45); border-radius:8px; }
+        .nav-links a { color:rgba(255,255,255,.72); margin:0; padding:7px 10px; font-size:12px; }
+        .nav-links a:first-child { display:none; }
         @media (prefers-reduced-motion:reduce) {
             *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
         }
@@ -282,15 +225,7 @@
         <section class="t-wallpaper" aria-label="Full-page wallpaper with music and scroll zoom">
             <img id="wallpaperImage" src="../assets/video/Screenshot%20From%202026-12-20%2022-18-28.png" alt="Wallpaper image">
             <div class="wallpaper-topline">
-                <a href="../index.html" class="prim-control" id="primControl" aria-label="Return to home">Prim</a>
                 <button type="button" class="arabic-title music-control" id="musicControl" lang="ar" dir="rtl" aria-label="Play or pause background music" aria-pressed="false">أحبك</button>
-            </div>
-            <div class="image-tools" aria-label="Wallpaper controls">
-                <button type="button" id="zoomOutBtn" aria-label="Zoom out" title="Zoom out">−</button>
-                <button type="button" id="zoomInBtn" aria-label="Zoom in" title="Zoom in">+</button>
-                <button type="button" id="rotateLeftBtn" aria-label="Rotate left" title="Rotate left">↶</button>
-                <button type="button" id="rotateRightBtn" aria-label="Rotate right" title="Rotate right">↷</button>
-                <button type="button" id="resetImageBtn" aria-label="Reset image view" title="Reset view">⟲</button>
             </div>
             <div class="music-status" id="musicStatus" aria-live="polite">MUSIC PAUSED</div>
         </section>
@@ -299,8 +234,7 @@
         </audio>
 
         <footer class="nav-links">
-            <a href="../index.html"><i class="fas fa-home"></i> Home</a>
-            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            <a href="#" id="logoutBtn">Logout</a>
         </footer>
     </main>
 
@@ -311,66 +245,60 @@
         let zoom = 1;
         let rotation = 0;
         const activePointers = new Map();
-        let pinchStartDistance = 0;
-        let pinchStartZoom = 1;
-
+        let gestureStartDistance = 0;
+        let gestureStartAngle = 0;
+        let gestureStartZoom = 1;
+        let gestureStartRotation = 0;
         function renderImageView() {
-            wallpaper.style.transform = 'scale(' + zoom + ') rotate(' + rotation + 'deg)';
+            const quarterTurn = Math.abs(rotation % 180) > 45 && Math.abs(rotation % 180) < 135;
+            wallpaper.style.width = quarterTurn ? '100dvh' : '100vw';
+            wallpaper.style.height = quarterTurn ? '100vw' : '100dvh';
+            wallpaper.style.transform = 'translate(-50%,-50%) scale(' + zoom + ') rotate(' + rotation + 'deg)';
         }
-        function setZoom(value) {
-            zoom = Math.min(5, Math.max(0.5, value));
-            renderImageView();
+        function pointDistance() {
+            const p = [...activePointers.values()];
+            return Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
         }
-        function rotateImage(degrees) {
-            rotation = (rotation + degrees + 360) % 360;
-            renderImageView();
+        function pointAngle() {
+            const p = [...activePointers.values()];
+            return Math.atan2(p[1].y-p[0].y,p[1].x-p[0].x)*180/Math.PI;
         }
-        function resetImageView() {
-            zoom = 1;
-            rotation = 0;
-            renderImageView();
-        }
-        document.getElementById('zoomInBtn').addEventListener('click', () => setZoom(zoom + 0.25));
-        document.getElementById('zoomOutBtn').addEventListener('click', () => setZoom(zoom - 0.25));
-        document.getElementById('rotateLeftBtn').addEventListener('click', () => rotateImage(-90));
-        document.getElementById('rotateRightBtn').addEventListener('click', () => rotateImage(90));
-        document.getElementById('resetImageBtn').addEventListener('click', resetImageView);
-
-        // Mouse-wheel zoom on desktop.
-        wallpaperFrame.addEventListener('wheel', event => {
-            event.preventDefault();
-            setZoom(zoom + (event.deltaY < 0 ? 0.12 : -0.12));
-        }, { passive:false });
-
-        // Two-finger pinch zoom on touchscreens.
-        function pointerDistance(points) {
-            const [a, b] = [...points.values()];
-            return Math.hypot(a.x - b.x, a.y - b.y);
-        }
-        wallpaper.addEventListener('pointerdown', event => {
+        wallpaperFrame.addEventListener('pointerdown', event => {
             if (event.pointerType === 'mouse') return;
-            wallpaper.setPointerCapture(event.pointerId);
-            activePointers.set(event.pointerId, { x:event.clientX, y:event.clientY });
+            wallpaperFrame.setPointerCapture(event.pointerId);
+            activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
             if (activePointers.size === 2) {
-                pinchStartDistance = pointerDistance(activePointers);
-                pinchStartZoom = zoom;
+                gestureStartDistance = pointDistance();
+                gestureStartAngle = pointAngle();
+                gestureStartZoom = zoom;
+                gestureStartRotation = rotation;
             }
         });
-        wallpaper.addEventListener('pointermove', event => {
+        wallpaperFrame.addEventListener('pointermove', event => {
             if (!activePointers.has(event.pointerId)) return;
-            activePointers.set(event.pointerId, { x:event.clientX, y:event.clientY });
-            if (activePointers.size === 2 && pinchStartDistance > 0) {
-                setZoom(pinchStartZoom * (pointerDistance(activePointers) / pinchStartDistance));
+            activePointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+            if (activePointers.size === 2 && gestureStartDistance > 0) {
+                zoom = Math.min(5,Math.max(.5,gestureStartZoom*pointDistance()/gestureStartDistance));
+                let delta = pointAngle()-gestureStartAngle;
+                if (delta > 180) delta -= 360;
+                if (delta < -180) delta += 360;
+                rotation = gestureStartRotation+delta;
+                renderImageView();
             }
         });
         function endPointer(event) {
             activePointers.delete(event.pointerId);
-            if (activePointers.size < 2) pinchStartDistance = 0;
-            if (wallpaper.hasPointerCapture(event.pointerId)) wallpaper.releasePointerCapture(event.pointerId);
+            if (activePointers.size < 2) gestureStartDistance = 0;
+            if (wallpaperFrame.hasPointerCapture(event.pointerId)) wallpaperFrame.releasePointerCapture(event.pointerId);
         }
-        wallpaper.addEventListener('pointerup', endPointer);
-        wallpaper.addEventListener('pointercancel', endPointer);
-        wallpaper.addEventListener('lostpointercapture', event => activePointers.delete(event.pointerId));
+        wallpaperFrame.addEventListener('pointerup',endPointer);
+        wallpaperFrame.addEventListener('pointercancel',endPointer);
+        wallpaperFrame.addEventListener('lostpointercapture',event => activePointers.delete(event.pointerId));
+        wallpaperFrame.addEventListener('wheel',event => {
+            event.preventDefault();
+            zoom = Math.min(5,Math.max(.5,zoom+(event.deltaY < 0 ? .12 : -.12)));
+            renderImageView();
+        },{passive:false});
         const audio = document.getElementById('backgroundMusic');
         const musicControl = document.getElementById('musicControl');
         const musicStatus = document.getElementById('musicStatus');
