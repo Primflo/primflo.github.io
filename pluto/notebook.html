@@ -316,6 +316,35 @@
             } else { audio.pause(); showMusicStatus('MUSIC PAUSED'); }
         }
         musicControl.addEventListener('click', toggleMusic);
+
+        // Double-tap the Arabic title to return directly to the Pluto login page.
+        let lastArabicTap = 0;
+        musicControl.addEventListener('pointerup', event => {
+            if (event.pointerType === 'mouse') return;
+            const now = Date.now();
+            if (now - lastArabicTap < 380) {
+                event.preventDefault();
+                window.location.href = 'index.html';
+            }
+            lastArabicTap = now;
+        });
+        musicControl.addEventListener('dblclick', event => {
+            event.preventDefault();
+            window.location.href = 'index.html';
+        });
+
+        // A tap on the wallpaper requests immersive fullscreen where the browser supports it.
+        // This hides browser toolbars in supported mobile browsers; the image remains contain-fit.
+        wallpaperFrame.addEventListener('click', event => {
+            if (event.target === musicControl || event.target.closest('.wallpaper-topline')) return;
+            if (!document.fullscreenElement && wallpaperFrame.requestFullscreen) {
+                wallpaperFrame.requestFullscreen().catch(() => {});
+            }
+        });
+        document.addEventListener('fullscreenchange', () => {
+            renderImageView();
+        });
+
         audio.addEventListener('play', () => musicControl.setAttribute('aria-pressed', 'true'));
         audio.addEventListener('pause', () => musicControl.setAttribute('aria-pressed', 'false'));
 
