@@ -140,6 +140,66 @@
             .wallpaper-topline { top: 12px; left: 14px; right: 14px; }
             .note-title { font-size: 1.2rem; }
         }
+
+        /* Responsive notebook layout */
+        html { min-height: 100%; }
+        body {
+            min-height: 100svh;
+            padding: clamp(8px, 2vw, 20px);
+        }
+        .death-note { min-width: 0; }
+        .t-wallpaper { min-width: 0; }
+        .t-wallpaper img { object-position: center; }
+        .form-group input, .form-group textarea { min-width: 0; max-width: 100%; }
+        .note-card, .note-comments { min-width: 0; overflow-wrap: anywhere; }
+        .note-body, .comment-item { overflow-wrap: anywhere; }
+        .add-comment { align-items: stretch; }
+        .add-comment input { min-width: 0; }
+        @media (max-width: 600px) {
+            body { padding: 8px; }
+            .death-note {
+                min-height: calc(100svh - 16px);
+                padding: 10px;
+                border-width: 1px;
+                border-radius: 13px;
+            }
+            .t-wallpaper {
+                height: min(68svh, 560px);
+                min-height: 300px;
+                margin-bottom: 16px;
+                border-radius: 10px;
+            }
+            .wallpaper-topline { top: 10px; left: 12px; right: 12px; gap: 8px; }
+            .arabic-title { font-size: clamp(1.7rem, 8vw, 2.5rem); }
+            .prim-control { font-size: 1.1rem; }
+            .music-status { bottom: 12px; max-width: calc(100% - 24px); }
+            .add-section { padding: 14px; margin-bottom: 20px; }
+            .add-section h3, .notes-header h3 { font-size: 1.12rem; }
+            .form-group input, .form-group textarea { font-size: 16px; padding: 12px; }
+            .btn-add { min-height: 46px; padding: 11px 16px; }
+            .notes-section { margin-top: 20px; }
+            .notes-header { align-items: flex-start; margin-bottom: 14px; }
+            .notes-header h3 { flex: 1 1 100%; }
+            .btn-delete-all { min-height: 40px; }
+            .note-card { padding: 12px; }
+            .note-title { font-size: 1.15rem; line-height: 1.4; }
+            .note-body { font-size: .95rem; }
+            .add-comment { display: grid; grid-template-columns: 1fr; }
+            .add-comment input, .add-comment button { width: 100%; min-height: 40px; font-size: 16px; }
+            .note-actions { justify-content: flex-start; flex-wrap: wrap; }
+            .nav-links { margin-top: 20px; padding: 16px 0 8px; display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+            .nav-links a { margin: 0; }
+            .empty-message { padding: 28px 10px; }
+        }
+        @media (max-width: 360px) {
+            .death-note { padding: 7px; }
+            .t-wallpaper { min-height: 270px; }
+            .wallpaper-topline { left: 9px; right: 9px; }
+        }
+        @media (max-height: 520px) and (orientation: landscape) {
+            .t-wallpaper { height: 72svh; min-height: 230px; }
+            .death-note { min-height: auto; }
+        }
     </style>
 </head>
 <body>
