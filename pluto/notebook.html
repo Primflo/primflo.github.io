@@ -201,6 +201,31 @@
             .death-note { min-height: auto; }
         }
 
+        /* Image viewer controls and touch-friendly zoom/rotation */
+        .t-wallpaper { touch-action:pan-y; }
+        .t-wallpaper img { touch-action:none; user-select:none; -webkit-user-drag:none; }
+        .image-tools {
+            position:absolute; z-index:6; right:14px; bottom:14px;
+            display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:7px;
+            padding:7px; border:1px solid rgba(220,53,69,.65); border-radius:13px;
+            background:rgba(0,0,0,.72); backdrop-filter:blur(8px);
+        }
+        .image-tools button {
+            display:grid; place-items:center; width:40px; height:40px; padding:0;
+            border:1px solid rgba(220,53,69,.6); border-radius:9px;
+            background:rgba(95,0,0,.72); color:#fff; font-size:1.45rem;
+            line-height:1; cursor:pointer; touch-action:manipulation;
+        }
+        .image-tools button:active { background:#dc3545; }
+        .image-tools button:focus-visible { outline:2px solid #ff9aa4; outline-offset:2px; }
+        @media (max-width:700px) {
+            .image-tools { right:8px; bottom:8px; gap:5px; padding:5px; }
+            .image-tools button { width:36px; height:36px; font-size:1.25rem; }
+        }
+        @media (max-width:380px) {
+            .image-tools { right:6px; bottom:6px; gap:4px; }
+            .image-tools button { width:33px; height:33px; }
+        }
         /* Final responsive pass: phone, tablet, laptop and wide desktop */
         html { width:100%; min-width:320px; overflow-x:hidden; }
         body { width:100%; min-width:320px; min-height:100vh; min-height:100svh; min-height:100dvh; overflow-x:hidden; padding:clamp(8px,2vw,24px); }
@@ -260,26 +285,19 @@
                 <a href="../index.html" class="prim-control" id="primControl" aria-label="Return to home">Prim</a>
                 <button type="button" class="arabic-title music-control" id="musicControl" lang="ar" dir="rtl" aria-label="Play or pause background music" aria-pressed="false">أحبك</button>
             </div>
+            <div class="image-tools" aria-label="Wallpaper controls">
+                <button type="button" id="zoomOutBtn" aria-label="Zoom out" title="Zoom out">−</button>
+                <button type="button" id="zoomInBtn" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" id="rotateLeftBtn" aria-label="Rotate left" title="Rotate left">↶</button>
+                <button type="button" id="rotateRightBtn" aria-label="Rotate right" title="Rotate right">↷</button>
+                <button type="button" id="resetImageBtn" aria-label="Reset image view" title="Reset view">⟲</button>
+            </div>
             <div class="music-status" id="musicStatus" aria-live="polite">MUSIC PAUSED</div>
         </section>
         <audio id="backgroundMusic" preload="none" loop>
             <source src="../assets/video/Teri%20Nazron%20Ke%20Sadke%20Mein%20Jaan%20Vaar%20Dunga%20_%20Teri%20Nazron%20Ke%20Sadke%20_%20Ruposh%20Song%20_%20TrandHits%20Music%20%5BQmoPUx1qkOY%5D.mp3" type="audio/mpeg">
         </audio>
 
-        <section class="add-section">
-            <h3><i class="fas fa-pen"></i> Leave a message</h3>
-            <div class="form-group"><input type="text" id="noteTitle" placeholder="Title / Name"></div>
-            <div class="form-group"><textarea id="noteBody" placeholder="Write the details here..."></textarea></div>
-            <button class="btn-add" id="addNoteBtn"><i class="fas fa-heart"></i> Save message</button>
-        </section>
-
-        <section class="notes-section">
-            <div class="notes-header">
-                <h3><i class="fas fa-heart"></i> Little memories</h3>
-                <button class="btn-delete-all" id="deleteAllBtn"><i class="fas fa-trash-alt"></i> Remove All</button>
-            </div>
-            <div id="notesContainer"></div>
-        </section>
         <footer class="nav-links">
             <a href="../index.html"><i class="fas fa-home"></i> Home</a>
             <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
@@ -289,15 +307,70 @@
     <script>
         if (sessionStorage.getItem('isPlutoLoggedIn') !== 'true') window.location.href = 'index.html';
         const wallpaper = document.getElementById('wallpaperImage');
+        const wallpaperFrame = document.querySelector('.t-wallpaper');
         let zoom = 1;
-        function setZoom(value) {
-            zoom = Math.min(4, Math.max(0.25, value));
-            wallpaper.style.transform = 'scale(' + zoom + ')';
+        let rotation = 0;
+        const activePointers = new Map();
+        let pinchStartDistance = 0;
+        let pinchStartZoom = 1;
+
+        function renderImageView() {
+            wallpaper.style.transform = 'scale(' + zoom + ') rotate(' + rotation + 'deg)';
         }
-        document.querySelector('.t-wallpaper').addEventListener('wheel', event => {
+        function setZoom(value) {
+            zoom = Math.min(5, Math.max(0.5, value));
+            renderImageView();
+        }
+        function rotateImage(degrees) {
+            rotation = (rotation + degrees + 360) % 360;
+            renderImageView();
+        }
+        function resetImageView() {
+            zoom = 1;
+            rotation = 0;
+            renderImageView();
+        }
+        document.getElementById('zoomInBtn').addEventListener('click', () => setZoom(zoom + 0.25));
+        document.getElementById('zoomOutBtn').addEventListener('click', () => setZoom(zoom - 0.25));
+        document.getElementById('rotateLeftBtn').addEventListener('click', () => rotateImage(-90));
+        document.getElementById('rotateRightBtn').addEventListener('click', () => rotateImage(90));
+        document.getElementById('resetImageBtn').addEventListener('click', resetImageView);
+
+        // Mouse-wheel zoom on desktop.
+        wallpaperFrame.addEventListener('wheel', event => {
             event.preventDefault();
-            setZoom(zoom + (event.deltaY < 0 ? 0.15 : -0.15));
-        }, { passive: false });
+            setZoom(zoom + (event.deltaY < 0 ? 0.12 : -0.12));
+        }, { passive:false });
+
+        // Two-finger pinch zoom on touchscreens.
+        function pointerDistance(points) {
+            const [a, b] = [...points.values()];
+            return Math.hypot(a.x - b.x, a.y - b.y);
+        }
+        wallpaper.addEventListener('pointerdown', event => {
+            if (event.pointerType === 'mouse') return;
+            wallpaper.setPointerCapture(event.pointerId);
+            activePointers.set(event.pointerId, { x:event.clientX, y:event.clientY });
+            if (activePointers.size === 2) {
+                pinchStartDistance = pointerDistance(activePointers);
+                pinchStartZoom = zoom;
+            }
+        });
+        wallpaper.addEventListener('pointermove', event => {
+            if (!activePointers.has(event.pointerId)) return;
+            activePointers.set(event.pointerId, { x:event.clientX, y:event.clientY });
+            if (activePointers.size === 2 && pinchStartDistance > 0) {
+                setZoom(pinchStartZoom * (pointerDistance(activePointers) / pinchStartDistance));
+            }
+        });
+        function endPointer(event) {
+            activePointers.delete(event.pointerId);
+            if (activePointers.size < 2) pinchStartDistance = 0;
+            if (wallpaper.hasPointerCapture(event.pointerId)) wallpaper.releasePointerCapture(event.pointerId);
+        }
+        wallpaper.addEventListener('pointerup', endPointer);
+        wallpaper.addEventListener('pointercancel', endPointer);
+        wallpaper.addEventListener('lostpointercapture', event => activePointers.delete(event.pointerId));
         const audio = document.getElementById('backgroundMusic');
         const musicControl = document.getElementById('musicControl');
         const musicStatus = document.getElementById('musicStatus');
@@ -318,92 +391,6 @@
         audio.addEventListener('play', () => musicControl.setAttribute('aria-pressed', 'true'));
         audio.addEventListener('pause', () => musicControl.setAttribute('aria-pressed', 'false'));
 
-        let deathNotes = JSON.parse(sessionStorage.getItem('deathNotes')) || [];
-        function saveNotes() {
-            sessionStorage.setItem('deathNotes', JSON.stringify(deathNotes));
-            renderNotes();
-        }
-        function escapeHtml(text) {
-            if (!text) return '';
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-        function renderNotes() {
-            const container = document.getElementById('notesContainer');
-            if (deathNotes.length === 0) {
-                container.innerHTML = '<div class="empty-message"><i class="fas fa-book"></i><p>Nothing here yet. Leave a little message.</p></div>';
-                return;
-            }
-            container.innerHTML = deathNotes.map(note => `
-                <article class="note-card" data-id="${note.id}">
-                    <div class="note-title">✍️ ${escapeHtml(note.title)}</div>
-                    <div class="note-body">📝 ${escapeHtml(note.body)}</div>
-                    <div class="note-date">📅 ${note.date || 'Unknown date'}</div>
-                    <div class="note-comments">
-                        <h4><i class="fas fa-comments"></i> Comments (${note.comments ? note.comments.length : 0})</h4>
-                        ${note.comments && note.comments.length ? note.comments.map(comment => `
-                            <div class="comment-item"><span class="comment-author">👤 ${escapeHtml(comment.author)}:</span> ${escapeHtml(comment.text)} <small style="color:#999;">(${comment.date})</small></div>
-                        `).join('') : '<div style="color:#999;font-size:.8rem;">No comments yet.</div>'}
-                        <div class="add-comment">
-                            <input type="text" id="commentAuthor_${note.id}" placeholder="Your name" maxlength="20">
-                            <input type="text" id="commentText_${note.id}" placeholder="Add a comment...">
-                            <button onclick="addComment(${note.id})">Post</button>
-                        </div>
-                    </div>
-                    <div class="note-actions">
-                        <button class="btn-edit" onclick="editNote(${note.id})"><i class="fas fa-edit"></i> Edit</button>
-                        <button class="btn-delete" onclick="deleteNote(${note.id})"><i class="fas fa-trash"></i> Delete</button>
-                    </div>
-                </article>
-            `).join('');
-        }
-        function addNote() {
-            const title = document.getElementById('noteTitle').value.trim();
-            const body = document.getElementById('noteBody').value.trim();
-            if (!title && !body) { alert('Please enter a title or content!'); return; }
-            const newId = deathNotes.length ? Math.max(...deathNotes.map(n => n.id)) + 1 : 1;
-            deathNotes.unshift({ id: newId, title: title || 'Untitled', body: body || 'No content', date: new Date().toLocaleString(), comments: [] });
-            document.getElementById('noteTitle').value = '';
-            document.getElementById('noteBody').value = '';
-            saveNotes();
-        }
-        function editNote(id) {
-            const note = deathNotes.find(n => n.id === id);
-            if (!note) return;
-            const newTitle = prompt('Edit title:', note.title);
-            const newBody = prompt('Edit content:', note.body);
-            if (newTitle !== null && newTitle.trim()) note.title = newTitle.trim();
-            if (newBody !== null) note.body = newBody.trim() || 'No content';
-            saveNotes();
-        }
-        function deleteNote(id) {
-            if (confirm('Remove this message?')) {
-                deathNotes = deathNotes.filter(n => n.id !== id);
-                saveNotes();
-            }
-        }
-        function addComment(id) {
-            const authorInput = document.getElementById('commentAuthor_' + id);
-            const textInput = document.getElementById('commentText_' + id);
-            const author = authorInput.value.trim();
-            const text = textInput.value.trim();
-            if (!author) { alert('Please enter your name'); return; }
-            if (!text) { alert('Please enter a comment'); return; }
-            const note = deathNotes.find(n => n.id === id);
-            if (!note) return;
-            if (!note.comments) note.comments = [];
-            note.comments.push({ author, text, date: new Date().toLocaleString() });
-            authorInput.value = '';
-            textInput.value = '';
-            saveNotes();
-        }
-        function deleteAllNotes() {
-            if (confirm('Remove ALL saved messages? This cannot be undone.')) {
-                deathNotes = [];
-                saveNotes();
-            }
-        }
         function logout() {
             sessionStorage.removeItem('isPlutoLoggedIn');
             window.location.href = 'index.html';
@@ -418,12 +405,7 @@
                 window.location.replace('index.html');
             }
         });
-        document.getElementById('addNoteBtn').addEventListener('click', addNote);
-        document.getElementById('deleteAllBtn').addEventListener('click', deleteAllNotes);
-        document.getElementById('logoutBtn').addEventListener('click', event => {
-            event.preventDefault(); logout();
-        });
-        renderNotes();
+
     </script>
 </body>
 </html>
