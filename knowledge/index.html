@@ -14,8 +14,8 @@
 a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-spacing:4px;color:#e8e2e2}.back{color:#b9a9aa;font-size:10px;letter-spacing:1px}.back:hover{color:#fff}
 .hero{padding:48px 0 30px;border-bottom:1px solid #ffffff18}.eyebrow{color:#b7aeb0;font-size:9px;letter-spacing:2px}.hero h1{font:700 clamp(34px,6vw,58px)/.95 var(--display);letter-spacing:3px;margin:12px 0}.hero p{max-width:650px;color:#a99c9e;line-height:1.8;font-size:11px}
 .toolbar{display:flex;gap:12px;align-items:center;margin:24px 0}.search{flex:1;min-width:0;background:#08080a;border:1px solid var(--line);padding:13px 14px;color:white;font:11px var(--mono);outline:none}.search:focus{border-color:#777}.count{color:var(--muted);font-size:9px;white-space:nowrap}
-.archive-art{width:100%;max-width:900px;margin:24px 0 0;border:1px solid #ffffff22;background:#08080a;overflow:hidden}.archive-art svg{display:block;width:100%;height:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:38px}.entry{position:relative;min-height:165px;padding:20px;background:linear-gradient(145deg,#0d0b0e,#050506);border:1px solid #ffffff1c;transition:.2s ease;overflow:hidden}.entry:before{content:"";position:absolute;top:0;left:0;width:52px;height:1px;background:#777}.entry:hover{border-color:#777;transform:translateY(-2px)}.tag{color:#aaa;font-size:8px;letter-spacing:1.5px}.entry h2{font:600 22px var(--display);letter-spacing:1px;margin:11px 0 7px}.entry p{color:#9d9294;line-height:1.7;font-size:10px;margin:0 0 16px}.entry a{color:#c8bfc0;font-size:9px;letter-spacing:1px}.entry a:hover{color:#fff}.empty{display:none;color:var(--muted);padding:25px 0}.foot{border-top:1px solid #ffffff16;padding:18px 0 24px;display:flex;justify-content:space-between;color:#71696b;font-size:8px;letter-spacing:1px}
-@media(max-width:650px){.shell{padding:0 16px}.hero{padding-top:35px}.grid{grid-template-columns:1fr}.toolbar{align-items:stretch}.count{align-self:center}.top{height:60px}}
+.hero{padding:48px 0 30px;border:0}.archive-art{width:100%;max-width:1100px;margin:28px auto 0;border:1px solid #ffffff22;background:#08080a;overflow:hidden;box-shadow:0 0 28px #3a090f22}.archive-art svg{display:block;width:100%;height:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:38px}.entry{position:relative;min-height:165px;padding:20px;background:linear-gradient(145deg,#0d0b0e,#050506);border:1px solid #ffffff1c;transition:.2s ease;overflow:hidden}.entry:before{content:"";position:absolute;top:0;left:0;width:52px;height:1px;background:#777}.entry:hover{border-color:#777;transform:translateY(-2px)}.tag{color:#aaa;font-size:8px;letter-spacing:1.5px}.entry h2{font:600 22px var(--display);letter-spacing:1px;margin:11px 0 7px}.entry p{color:#9d9294;line-height:1.7;font-size:10px;margin:0 0 16px}.entry a{color:#c8bfc0;font-size:9px;letter-spacing:1px}.entry a:hover{color:#fff}.empty{display:none;color:var(--muted);padding:25px 0}.foot{border-top:1px solid #ffffff16;padding:18px 0 24px;display:flex;justify-content:space-between;color:#71696b;font-size:8px;letter-spacing:1px}
+@media(max-width:650px){.shell{padding:0 10px}.hero{padding-top:35px}.top{height:60px}.archive-art{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -25,7 +25,8 @@ a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-
 <section class="hero"><div class="eyebrow">DATA VAULT // 001</div><h1>KNOWLEDGE ARCHIVE</h1><div class="archive-art" role="img" aria-label="Open book connected to a circuit-board knowledge network"><svg viewBox="0 0 900 560" role="img" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="kb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#180d12"/><stop offset="1" stop-color="#050609"/></linearGradient>
- <radialGradient id="kg"><stop stop-color="#8f171f" stop-opacity=".34"/><stop offset="1" stop-color="#8f171f" stop-opacity="0"/></radialGradient>
+ <radialGradient id="kg"><stop stop-color="#8f171f" stop-opacity=".22"/><stop offset="1" stop-color="#8f171f" stop-opacity="0"/></radialGradient>
+ <filter id="archiveGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  
 </defs>
 <rect width="900" height="560" fill="url(#kb)"/>
@@ -49,12 +50,19 @@ a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-
 <g fill="#a94b53"><circle cx="330" cy="125" r="4"/><circle cx="640" cy="175" r="4"/><circle cx="245" cy="415" r="4"/><circle cx="655" cy="415" r="4"/><circle cx="205" cy="145" r="3"/></g>
 <g fill="#d5a5a7" font-family="monospace" font-size="13" letter-spacing="3"><text x="34" y="525">PRITAM / KNOWLEDGE SYSTEM</text><text x="690" y="525">ARCHIVE 03</text></g>
 
-<!-- Four archive branches radiating from the central book -->
-<g fill="none" stroke="#8d454c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
- <path d="M360 280H300V145H255M650 280H705V145H735M360 365H300V445H255M650 365H705V445H735" stroke-dasharray="5 7"/>
- <path d="M300 145h-22m427 0h22M300 445h-22m427 0h22"/>
- <circle cx="300" cy="145" r="4" fill="#a94b53"/><circle cx="705" cy="145" r="4" fill="#a94b53"/>
- <circle cx="300" cy="445" r="4" fill="#a94b53"/><circle cx="705" cy="445" r="4" fill="#a94b53"/>
+<!-- Bright, continuous data paths connect every archive corner to the book -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#archiveGlow)">
+ <path d="M233 74H266V145H300V218L375 292" stroke="#ff3548" stroke-width="2.8" opacity=".95"/>
+ <path d="M665 74H634V145H705V218L635 292" stroke="#ff3548" stroke-width="2.8" opacity=".95"/>
+ <path d="M233 484H266V445H300V402L375 350" stroke="#ff3548" stroke-width="2.8" opacity=".95"/>
+ <path d="M665 484H634V445H705V402L635 350" stroke="#ff3548" stroke-width="2.8" opacity=".95"/>
+ <path d="M233 74H266V145H300V218L375 292M665 74H634V145H705V218L635 292M233 484H266V445H300V402L375 350M665 484H634V445H705V402L635 350" stroke="#ff9aa1" stroke-width=".9"/>
+</g>
+<g fill="#ff5361" stroke="#ffd0d3" stroke-width="1" filter="url(#archiveGlow)">
+ <circle cx="300" cy="145" r="4.5"/><circle cx="705" cy="145" r="4.5"/>
+ <circle cx="300" cy="445" r="4.5"/><circle cx="705" cy="445" r="4.5"/>
+ <circle cx="375" cy="292" r="4"/><circle cx="635" cy="292" r="4"/>
+ <circle cx="375" cy="350" r="4"/><circle cx="635" cy="350" r="4"/>
 </g>
 <g font-family="monospace" fill="#d8cacc" letter-spacing="1.1">
  <!-- upper-left cluster -->
@@ -100,21 +108,7 @@ a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-
   <text x="61" y="81" font-size="9" fill="#a99c9e">DESIGN / FRONTEND</text>
  </g>
 </g>
-</svg></div><p>A structured space for technical notes, research, experiments and project documentation. Search the archive to find a topic.</p></section>
-<div class="toolbar"><input class="search" id="search" type="search" placeholder="Search archive entries..." aria-label="Search archive"><span class="count" id="count">06 RECORDS</span></div>
-<main class="grid" id="grid">
-<article class="entry" data-search="prim ai local artificial intelligence qwen python linux model"><div class="tag">01 / AI SYSTEMS</div><h2>PRIM AI</h2><p>Local AI project notes: application architecture, model runtime, interface design and development milestones.</p><a href="https://github.com/Primflo/PrimAI" target="_blank" rel="noopener">OPEN PROJECT ↗</a></article>
-<article class="entry" data-search="linux ubuntu desktop launcher system setup"><div class="tag">02 / OPERATING SYSTEMS</div><h2>LINUX WORKSPACE</h2><p>Ubuntu setup, desktop integration, launchers, runtime configuration and troubleshooting references.</p><a href="https://github.com/Primflo/PrimAI" target="_blank" rel="noopener">PROJECT REPOSITORY ↗</a></article>
-<article class="entry" data-search="android mobile application development packaging"><div class="tag">03 / MOBILE</div><h2>ANDROID DEVELOPMENT</h2><p>Mobile application planning, interface structure, packaging notes and future implementation records.</p><a href="https://github.com/Primflo/PrimAI" target="_blank" rel="noopener">PROJECT REPOSITORY ↗</a></article>
-<article class="entry" data-search="market research auction theory order flow trading systematic testing"><div class="tag">04 / MARKET STUDIES</div><h2>MARKET RESEARCH</h2><p>Study notes covering market structure, auction theory, order flow and systematic testing methods.</p><a href="https://github.com/Primflo" target="_blank" rel="noopener">RELATED WORK ↗</a></article>
-<article class="entry" data-search="experiments prototypes coding python javascript web development"><div class="tag">05 / EXPERIMENTS</div><h2>LAB NOTES</h2><p>A place for prototypes, code experiments, observations, implementation ideas and lessons learned.</p><a href="https://github.com/Primflo" target="_blank" rel="noopener">GITHUB PROFILE ↗</a></article>
-<article class="entry" data-search="web portfolio interface design html css javascript"><div class="tag">06 / INTERFACE DESIGN</div><h2>WEB SYSTEMS</h2><p>Portfolio interface development, visual systems, interaction patterns and frontend references.</p><a href="../">VIEW LIVE INTERFACE ↗</a></article>
-</main>
-<p class="empty" id="empty">NO MATCHING RECORDS FOUND.</p>
-<footer class="foot"><span>PRIM // KNOWLEDGE ARCHIVE</span><span>PRIVATE NOTES · PUBLIC INDEX</span></footer>
+</svg></div></section>
 </div>
-<script>
-(()=>{const input=document.getElementById('search'),items=[...document.querySelectorAll('.entry')],count=document.getElementById('count'),empty=document.getElementById('empty');function filter(){const q=input.value.trim().toLowerCase();let n=0;items.forEach(card=>{const show=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.hidden=!show;if(show)n++;});count.textContent=String(n).padStart(2,'0')+' RECORDS';empty.style.display=n?'none':'block';}input.addEventListener('input',filter);})();
-</script>
 </body>
 </html>
