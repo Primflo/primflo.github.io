@@ -533,3 +533,16 @@ body.vision-mode iframe.prim-heart-frame {
 @media(max-width:850px) {
   body.vision-mode .knowledge-launch { width:calc(100% - 24px); }
 }
+
+
+/* Knowledge Archive — illustrated circuit-book artwork */
+.knowledge-launch{display:block;padding:0;margin:12px 12px 14px;overflow:hidden;border:1px solid #ffffff22;background:#08080a;color:#e8e2e2;text-decoration:none;transition:border-color .2s ease,transform .2s ease}
+.knowledge-launch:hover{background:#0b090b;border-color:#ffffff55;transform:translateY(-2px)}
+.knowledge-art{display:block;width:100%;aspect-ratio:1.48/1;overflow:hidden;background:#080609}
+.knowledge-art svg{display:block;width:100%;height:100%}
+.knowledge-copy{display:block;padding:12px 13px 14px}
+.knowledge-copy small{display:block;color:#8d8586;font-size:7px;letter-spacing:1.2px;margin-bottom:5px}
+.knowledge-copy b{display:block;color:#eee7e7;font:600 15px var(--display);letter-spacing:1px}
+.knowledge-copy em{display:block;margin-top:4px;color:#898184;font-size:8px;font-style:normal}
+.knowledge-arrow{display:none}
+@media(max-width:850px){body.vision-mode .knowledge-launch{width:calc(100% - 24px)}}
