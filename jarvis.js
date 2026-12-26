@@ -14,7 +14,7 @@
  }
  const commands={
   help:'COMMANDS: about · projects · research · skills · pluto · time · clear · logout',
-  about:'PRIM // A personal space for building, research, technology and independent learning.',
+  about:'PRITAM // A personal space for building, research, technology and independent learning.',
   projects:'PROJECTS // Python experiments, ORB research, Linux workflows and web interfaces.',
   research:'RESEARCH // Market structure, auction theory, order flow and systematic testing.',
   skills:'TOOLKIT // Python, HTML, CSS, JavaScript, Linux and data analysis.',
