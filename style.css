@@ -118,3 +118,47 @@ body:after {
 }
 @media (max-width:600px) { .prim-shell:before { width:105vw; } }
 @media (prefers-reduced-motion:reduce) { body:after { animation:none !important; } }
+
+
+/* PRIMFLO main screen — match PRIM graphite atmosphere and HEART orb */
+body.vision-mode { background:#07080b !important; }
+body.vision-mode:before {
+  background:
+    radial-gradient(ellipse at 50% 18%,rgba(130,18,28,.22),transparent 46%),
+    radial-gradient(ellipse at 86% 78%,rgba(76,12,23,.16),transparent 38%),
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(145deg,#08090d 0%,#0c0b10 48%,#07080b 100%) !important;
+  background-size:auto,auto,48px 48px,48px 48px,auto;
+}
+body.vision-mode:after {
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(0,0,0,.5) 100%);
+}
+body.vision-mode .prim-shell { position:relative;isolation:isolate; }
+body.vision-mode .vision-hud { position:relative;isolation:isolate;background:transparent; }
+body.vision-mode .vision-backdrop {
+  z-index:-1;inset:-2vh -5vw;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(110,13,25,.17),transparent 47%),
+    radial-gradient(ellipse at 12% 90%,rgba(72,10,20,.12),transparent 38%),
+    linear-gradient(145deg,#08090d 0%,#0c0b10 48%,#07080b 100%);
+}
+body.vision-mode .vision-backdrop:after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse at center,black 15%,transparent 90%);
+}
+body.vision-mode .vision-wave { opacity:.09;filter:drop-shadow(0 0 7px #ff2525); }
+body.vision-mode .wave-two { opacity:.055; }
+body.vision-mode .vision-head,body.vision-mode .vision-layout,body.vision-mode .vision-bottom { position:relative;z-index:1; }
+body.vision-mode .vision-core:before { opacity:.45;filter:blur(55px); }
+body.vision-mode .vision-core>img { display:none !important; }
+body.vision-mode .prim-heart-frame {
+  display:block;position:relative;z-index:2;width:min(100%,360px);height:360px;
+  border:0;background:transparent;overflow:hidden;
+}
+@media(max-width:600px) {
+  body.vision-mode .prim-heart-frame { width:300px;height:300px; }
+}
