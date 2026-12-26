@@ -493,3 +493,45 @@ body.vision-mode iframe.prim-heart-frame {
   appearance:none;
   -webkit-appearance:none;
 }
+
+
+/* PRIM neon interface accents — black background, restrained crimson glow */
+body.vision-mode .prim-header,
+body.vision-mode .vision-head,
+body.vision-mode .vision-bottom { border-color:rgba(255,48,55,.42); }
+body.vision-mode .prim-wordmark,
+body.vision-mode .vision-brand strong { text-shadow:0 0 8px rgba(255,45,55,.55),0 0 22px rgba(255,25,35,.25); }
+body.vision-mode .prim-online i,
+body.vision-mode .vision-core-status i {
+  box-shadow:0 0 5px #ff3038,0 0 13px #ff3038,0 0 24px rgba(255,48,56,.65);
+}
+body.vision-mode .vision-transcript,
+body.vision-mode .vision-system {
+  border-color:rgba(255,48,55,.48);
+  box-shadow:0 0 0 1px rgba(255,48,55,.05),0 0 18px rgba(255,25,35,.10),inset 0 0 22px rgba(255,25,35,.035);
+}
+body.vision-mode .vision-card-title { text-shadow:0 0 9px rgba(255,70,75,.35); }
+body.vision-mode .prim-module {
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+body.vision-mode .prim-module:hover {
+  background:rgba(255,35,45,.075);
+  border-color:rgba(255,48,55,.35);
+  box-shadow:inset 2px 0 #ff3038,0 0 16px rgba(255,35,45,.12);
+}
+body.vision-mode #visionCommandForm {
+  border-color:rgba(255,48,55,.62);
+  box-shadow:0 0 12px rgba(255,35,45,.10),inset 0 0 14px rgba(255,35,45,.035);
+}
+body.vision-mode #visionCommandForm:focus-within {
+  border-color:#ff555b;
+  box-shadow:0 0 7px #ff303855,0 0 22px rgba(255,35,45,.18);
+}
+body.vision-mode .vision-links a:hover {
+  color:#ff777b;
+  text-shadow:0 0 8px #ff3038,0 0 16px rgba(255,48,56,.55);
+}
+@media(prefers-reduced-motion:no-preference) {
+  body.vision-mode .prim-online i { animation:primNeonBlink 2.8s ease-in-out infinite; }
+  @keyframes primNeonBlink { 0%,100%{opacity:.75}50%{opacity:1} }
+}
