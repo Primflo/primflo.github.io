@@ -435,3 +435,45 @@ body.vision-mode .prim-footer {
     height:min(100%,46vh);
   }
 }
+
+
+/* User request: pure black site background; retain the HEART orb */
+html, body, body.vision-mode {
+  background:#000 !important;
+  background-image:none !important;
+  background-attachment:initial !important;
+}
+body:before, body:after,
+body.vision-mode:before, body.vision-mode:after,
+.prim-shell:before {
+  content:none !important;
+  display:none !important;
+  background:none !important;
+  box-shadow:none !important;
+}
+body.vision-mode .vision-backdrop,
+body.vision-mode .vision-backdrop:after {
+  background:#000 !important;
+  background-image:none !important;
+  opacity:1 !important;
+}
+body.vision-mode .vision-wave,
+body.vision-mode .wave-one,
+body.vision-mode .wave-two,
+body.vision-mode .vision-rings,
+body.vision-mode .vision-particles {
+  display:none !important;
+  animation:none !important;
+  background:none !important;
+  box-shadow:none !important;
+}
+body.vision-mode .vision-core:before {
+  display:none !important;
+  content:none !important;
+}
+body.vision-mode .prim-heart-frame {
+  background:transparent !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
