@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--red:#ff3942;--muted:#887d80;--line:#ff394244;--panel:#09090c;--text:#eee9e9;--mono:'IBM Plex Mono',monospace;--display:'Rajdhani',sans-serif}
-*{box-sizing:border-box}html{min-height:100%;background:#000}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#24080d 0,transparent 42%),#000;color:var(--text);font:12px var(--mono)}
+:root{color-scheme:dark;--red:#b86b70;--muted:#887d80;--line:#ffffff24;--panel:#09090c;--text:#eee9e9;--mono:'IBM Plex Mono',monospace;--display:'Rajdhani',sans-serif}
+*{box-sizing:border-box}html{min-height:100%;background:#000}body{margin:0;min-height:100vh;background:#000;color:var(--text);font:12px var(--mono)}
 .shell{max-width:1180px;margin:auto;padding:0 28px}.top{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-spacing:4px;color:var(--red);text-shadow:0 0 12px #ff303866}.back{color:#b9a9aa;font-size:10px;letter-spacing:1px}.back:hover{color:var(--red);text-shadow:0 0 10px #ff3038}
-.hero{padding:48px 0 30px;border-bottom:1px solid #ffffff18}.eyebrow{color:var(--red);font-size:9px;letter-spacing:2px}.hero h1{font:700 clamp(34px,6vw,58px)/.95 var(--display);letter-spacing:3px;margin:12px 0;text-shadow:0 0 24px #ff30382b}.hero p{max-width:650px;color:#a99c9e;line-height:1.8;font-size:11px}
-.toolbar{display:flex;gap:12px;align-items:center;margin:24px 0}.search{flex:1;min-width:0;background:#08080a;border:1px solid var(--line);padding:13px 14px;color:white;font:11px var(--mono);outline:none}.search:focus{border-color:var(--red);box-shadow:0 0 16px #ff30382b}.count{color:var(--muted);font-size:9px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:38px}.entry{position:relative;min-height:165px;padding:20px;background:linear-gradient(145deg,#0d0b0e,#050506);border:1px solid #ffffff1c;transition:.2s ease;overflow:hidden}.entry:before{content:"";position:absolute;top:0;left:0;width:52px;height:1px;background:var(--red);box-shadow:0 0 12px var(--red)}.entry:hover{border-color:#ff394277;box-shadow:0 0 22px #ff30381c,inset 0 0 24px #ff303809;transform:translateY(-2px)}.tag{color:var(--red);font-size:8px;letter-spacing:1.5px}.entry h2{font:600 22px var(--display);letter-spacing:1px;margin:11px 0 7px}.entry p{color:#9d9294;line-height:1.7;font-size:10px;margin:0 0 16px}.entry a{color:#e9b7b9;font-size:9px;letter-spacing:1px}.entry a:hover{color:#ff7379;text-shadow:0 0 9px #ff3038}.empty{display:none;color:var(--muted);padding:25px 0}.foot{border-top:1px solid #ffffff16;padding:18px 0 24px;display:flex;justify-content:space-between;color:#71696b;font-size:8px;letter-spacing:1px}
+a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-spacing:4px;color:#e8e2e2}.back{color:#b9a9aa;font-size:10px;letter-spacing:1px}.back:hover{color:#fff}
+.hero{padding:48px 0 30px;border-bottom:1px solid #ffffff18}.eyebrow{color:#b7aeb0;font-size:9px;letter-spacing:2px}.hero h1{font:700 clamp(34px,6vw,58px)/.95 var(--display);letter-spacing:3px;margin:12px 0}.hero p{max-width:650px;color:#a99c9e;line-height:1.8;font-size:11px}
+.toolbar{display:flex;gap:12px;align-items:center;margin:24px 0}.search{flex:1;min-width:0;background:#08080a;border:1px solid var(--line);padding:13px 14px;color:white;font:11px var(--mono);outline:none}.search:focus{border-color:#777}.count{color:var(--muted);font-size:9px;white-space:nowrap}
+.archive-art{width:100%;max-width:900px;margin:24px 0 0;border:1px solid #ffffff22;background:#08080a;overflow:hidden}.archive-art svg{display:block;width:100%;height:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:38px}.entry{position:relative;min-height:165px;padding:20px;background:linear-gradient(145deg,#0d0b0e,#050506);border:1px solid #ffffff1c;transition:.2s ease;overflow:hidden}.entry:before{content:"";position:absolute;top:0;left:0;width:52px;height:1px;background:#777}.entry:hover{border-color:#777;transform:translateY(-2px)}.tag{color:#aaa;font-size:8px;letter-spacing:1.5px}.entry h2{font:600 22px var(--display);letter-spacing:1px;margin:11px 0 7px}.entry p{color:#9d9294;line-height:1.7;font-size:10px;margin:0 0 16px}.entry a{color:#c8bfc0;font-size:9px;letter-spacing:1px}.entry a:hover{color:#fff}.empty{display:none;color:var(--muted);padding:25px 0}.foot{border-top:1px solid #ffffff16;padding:18px 0 24px;display:flex;justify-content:space-between;color:#71696b;font-size:8px;letter-spacing:1px}
 @media(max-width:650px){.shell{padding:0 16px}.hero{padding-top:35px}.grid{grid-template-columns:1fr}.toolbar{align-items:stretch}.count{align-self:center}.top{height:60px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -22,7 +22,33 @@ a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-
 <body>
 <div class="shell">
 <header class="top"><a class="brand" href="../">PRITAM<span>.</span></a><a class="back" href="../">← MAIN INTERFACE</a></header>
-<section class="hero"><div class="eyebrow">DATA VAULT // 001</div><h1>KNOWLEDGE ARCHIVE</h1><p>A structured space for technical notes, research, experiments and project documentation. Search the archive to find a topic.</p></section>
+<section class="hero"><div class="eyebrow">DATA VAULT // 001</div><h1>KNOWLEDGE ARCHIVE</h1><div class="archive-art" role="img" aria-label="Open book connected to a circuit-board knowledge network"><svg viewBox="0 0 900 560" role="img" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="kb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#180d12"/><stop offset="1" stop-color="#050609"/></linearGradient>
+ <radialGradient id="kg"><stop stop-color="#8f171f" stop-opacity=".34"/><stop offset="1" stop-color="#8f171f" stop-opacity="0"/></radialGradient>
+ 
+</defs>
+<rect width="900" height="560" fill="url(#kb)"/>
+<rect width="900" height="560" fill="url(#kg)"/>
+<g fill="none" stroke="#754047" stroke-opacity=".32" stroke-width="2">
+ <path d="M0 90H160l50 50h110m-320 90h130l40 40h120m610-150H760l-45 45H620m280 190H760l-50-50H600M80 0v80l45 45v65M820 0v75l-55 45v55M0 460h160l45-45h90m605-15H770l-50-50h-90"/>
+ <path d="M0 35h90l35 35h80M900 40h-90l-40 40h-75M0 520h170l50-50h90m590-10H770l-55-55h-90"/>
+</g>
+<g stroke="#a94b53" stroke-width="2.5" fill="none" stroke-linejoin="round">
+ <path d="M250 175l80-50 115 0 95 0 110 50v190l-110 60H350l-100-60z" stroke-opacity=".38"/>
+ <path d="M290 370l-75 45v50m395-95 75 45v50" stroke-width="4"/>
+ <path d="M360 280c35-75 92-88 145-30 55-58 112-45 145 30l-16 115c-48-34-89-38-129-4-42-34-83-30-129 4z" fill="#100b0e" stroke-width="4"/>
+ <path d="M505 250v144M365 290c42-39 86-42 130-4m-124 20c40-32 80-34 119-2m-113 20c36-26 72-27 107-1m-101 20c31-20 63-20 94-1m-87 20c26-14 53-14 79-1m40-56c42-39 86-42 130-4m-124 20c40-32 80-34 119-2m-113 20c36-26 72-27 107-1m-101 20c31-20 63-20 94-1m-87 20c26-14 53-14 79-1" stroke-width="1.5" stroke-opacity=".8"/>
+ <path d="M475 400q30 20 60 0q-30-26-60 0z" fill="#a52230"/>
+ <path d="M355 380l-55 45v70l55 30m300-145 55 45v70l-55 30" />
+ <path d="M155 185l90 0 50 45v35H155zM665 150h105v110H665zM100 405h120v70H100zM700 405h120v70H700z" stroke-opacity=".75"/>
+ <path d="M175 205h90m-90 12h90m-90 12h90m-90 12h90M685 175h65m-65 15h65m-65 15h65m-65 15h65" stroke-width="1.4"/>
+ <circle cx="205" cy="145" r="38"/><circle cx="205" cy="145" r="28"/><path d="M232 174l28 35" stroke-width="8"/>
+ <path d="M720 330v-40m-15 0h30l-4-32h-22zM715 260q-20-25 5-40q25 15 5 40" />
+</g>
+<g fill="#a94b53"><circle cx="330" cy="125" r="4"/><circle cx="640" cy="175" r="4"/><circle cx="245" cy="415" r="4"/><circle cx="655" cy="415" r="4"/><circle cx="205" cy="145" r="3"/></g>
+<g fill="#d5a5a7" font-family="monospace" font-size="13" letter-spacing="3"><text x="34" y="525">PRITAM / KNOWLEDGE SYSTEM</text><text x="690" y="525">ARCHIVE 03</text></g>
+</svg></div><p>A structured space for technical notes, research, experiments and project documentation. Search the archive to find a topic.</p></section>
 <div class="toolbar"><input class="search" id="search" type="search" placeholder="Search archive entries..." aria-label="Search archive"><span class="count" id="count">06 RECORDS</span></div>
 <main class="grid" id="grid">
 <article class="entry" data-search="prim ai local artificial intelligence qwen python linux model"><div class="tag">01 / AI SYSTEMS</div><h2>PRIM AI</h2><p>Local AI project notes: application architecture, model runtime, interface design and development milestones.</p><a href="https://github.com/Primflo/PrimAI" target="_blank" rel="noopener">OPEN PROJECT ↗</a></article>
