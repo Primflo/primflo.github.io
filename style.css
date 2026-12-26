@@ -477,3 +477,19 @@ body.vision-mode .prim-heart-frame {
   outline:0 !important;
   box-shadow:none !important;
 }
+
+
+/* HEART frame: make the entire iframe area solid black, with no light edge */
+body.vision-mode .prim-core,
+body.vision-mode .vision-core { background:#000 !important; }
+body.vision-mode iframe.prim-heart-frame {
+  display:block !important;
+  background-color:#000 !important;
+  background:#000 !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  color-scheme:dark;
+  appearance:none;
+  -webkit-appearance:none;
+}
