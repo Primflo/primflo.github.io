@@ -18,30 +18,19 @@ a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-
 @media(max-width:650px){.shell{padding:0 10px}.hero{padding-top:35px}.top{height:60px}.archive-art{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* Archive collection boxes — crimson neon circuit treatment */
-.archive-collections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:28px 0 42px}
-.archive-box{position:relative;min-height:132px;padding:18px 16px;background:linear-gradient(145deg,#10090d,#050507);border:1px solid #ff302866;box-shadow:inset 0 0 18px #ff20200b,0 0 12px #ff202018;overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.archive-box:before{content:"";position:absolute;left:0;top:0;width:58px;height:2px;background:#ff3548;box-shadow:0 0 8px #ff3548,0 0 18px #ff3548}
-.archive-box:after{content:"";position:absolute;right:12px;top:12px;width:7px;height:7px;border:1px solid #ff5361;border-radius:50%;box-shadow:0 0 8px #ff3548}
-.archive-box:hover{transform:translateY(-3px);border-color:#ff5361;box-shadow:inset 0 0 22px #ff202014,0 0 20px #ff202044}
-.archive-box small{display:block;color:#ff777f;font-size:8px;letter-spacing:1.5px;margin-bottom:13px}
-.archive-box h2{font:600 20px var(--display);letter-spacing:1px;margin:0 0 7px;color:#f2e9ea}
-.archive-box p{font-size:9px;line-height:1.6;color:#98898c;margin:0}
-@media(max-width:900px){.archive-collections{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.archive-collections{grid-template-columns:1fr;gap:10px}.archive-box{min-height:108px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="top"><a class="brand" href="../">PRITAM<span>.</span></a><a class="back" href="../">← MAIN INTERFACE</a></header>
-<section class="hero"><div class="eyebrow">DATA VAULT // 001</div><h1>KNOWLEDGE ARCHIVE</h1><div class="archive-art" role="img" aria-label="Open book connected to a circuit-board knowledge network"><svg viewBox="0 0 900 560" role="img" xmlns="http://www.w3.org/2000/svg">
+<section class="hero"><div class="eyebrow">DATA VAULT // 001</div><h1>KNOWLEDGE ARCHIVE</h1><div class="archive-art" role="img" aria-label="Open book connected to a circuit-board knowledge network"><svg viewBox="0 0 900 835" role="img" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="kb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#180d12"/><stop offset="1" stop-color="#050609"/></linearGradient>
  <radialGradient id="kg"><stop stop-color="#8f171f" stop-opacity=".22"/><stop offset="1" stop-color="#8f171f" stop-opacity="0"/></radialGradient>
  <filter id="archiveGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  
 </defs>
-<rect width="900" height="560" fill="url(#kb)"/>
+<rect width="900" height="835" fill="url(#kb)"/>
 <rect width="900" height="560" fill="url(#kg)"/>
 <g fill="none" stroke="#754047" stroke-opacity=".32" stroke-width="2">
  <path d="M0 90H160l50 50h110m-320 90h130l40 40h120m610-150H760l-45 45H620m280 190H760l-50-50H600M80 0v80l45 45v65M820 0v75l-55 45v55M0 460h160l45-45h90m605-15H770l-50-50h-90"/>
@@ -121,18 +110,87 @@ a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-
   <text x="61" y="81" font-size="9" fill="#a99c9e">DESIGN / FRONTEND</text>
  </g>
 </g>
+
+<!-- Neon backbone linking the book to all eight archive panels -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#archiveGlow)">
+ <path d="M505 410V565H123M505 565H777" stroke="#ff3548" stroke-width="2.5"/>
+ <path d="M123 565V590M337 565V590M563 565V590M777 565V590" stroke="#ff3548" stroke-width="2.5"/>
+ <path d="M123 690V710M337 690V710M563 690V710M777 690V710" stroke="#ff3548" stroke-width="2" opacity=".85"/>
+ <path d="M505 410V565H123M505 565H777M123 565V590M337 565V590M563 565V590M777 565V590" stroke="#ffb0b5" stroke-width=".8"/>
+</g>
+<g fill="#ff5361" stroke="#ffd0d3" stroke-width="1" filter="url(#archiveGlow)">
+ <circle cx="505" cy="565" r="5"/><circle cx="123" cy="565" r="4"/><circle cx="337" cy="565" r="4"/><circle cx="563" cy="565" r="4"/><circle cx="777" cy="565" r="4"/>
+</g>
+<!-- Eight archive cards are part of the illustration itself -->
+<g font-family="monospace" fill="#f0e7e8">
+ <g transform="translate(20 590)">
+  <rect width="206" height="100" rx="3" fill="#09070a" stroke="#ff3548" stroke-width="1.5" filter="url(#archiveGlow)"/>
+  <path d="M0 18V0H38M168 0h38v18M0 82v18h38m130 0h38V82" fill="none" stroke="#ff6670" stroke-width="2"/>
+  <circle cx="22" cy="29" r="9" fill="none" stroke="#ff6570"/><path d="M17 29h10m-5-5v10" stroke="#ff6570"/>
+  <text x="42" y="28" fill="#ff8991" font-size="8" letter-spacing="1.5">01 / AI SYSTEMS</text>
+  <text x="15" y="62" font-size="15" font-weight="bold" letter-spacing="1">PRIM AI</text>
+  <text x="15" y="83" fill="#a99a9d" font-size="8">MODELS · ARCHITECTURE</text>
+ </g>
+ <g transform="translate(238 590)">
+  <rect width="206" height="100" rx="3" fill="#09070a" stroke="#ff3548" stroke-width="1.5" filter="url(#archiveGlow)"/>
+  <path d="M0 18V0H38M168 0h38v18M0 82v18h38m130 0h38V82" fill="none" stroke="#ff6670" stroke-width="2"/>
+  <path d="M15 22h19v22H15zM19 27h11m-11 6h11m-11 6h8" fill="none" stroke="#ff6570"/>
+  <text x="43" y="28" fill="#ff8991" font-size="8" letter-spacing="1">02 / LINUX</text>
+  <text x="15" y="62" font-size="14" font-weight="bold">LINUX WORKSPACE</text>
+  <text x="15" y="83" fill="#a99a9d" font-size="8">UBUNTU · SYSTEMS</text>
+ </g>
+ <g transform="translate(456 590)">
+  <rect width="206" height="100" rx="3" fill="#09070a" stroke="#ff3548" stroke-width="1.5" filter="url(#archiveGlow)"/>
+  <path d="M0 18V0H38M168 0h38v18M0 82v18h38m130 0h38V82" fill="none" stroke="#ff6670" stroke-width="2"/>
+  <rect x="16" y="19" width="17" height="28" rx="3" fill="none" stroke="#ff6570"/><circle cx="24.5" cy="42" r="1.5" fill="#ff6570"/>
+  <text x="43" y="28" fill="#ff8991" font-size="8" letter-spacing="1">03 / MOBILE</text>
+  <text x="15" y="62" font-size="13" font-weight="bold">ANDROID DEVELOPMENT</text>
+  <text x="15" y="83" fill="#a99a9d" font-size="8">MOBILE APPLICATIONS</text>
+ </g>
+ <g transform="translate(674 590)">
+  <rect width="206" height="100" rx="3" fill="#09070a" stroke="#ff3548" stroke-width="1.5" filter="url(#archiveGlow)"/>
+  <path d="M0 18V0H38M168 0h38v18M0 82v18h38m130 0h38V82" fill="none" stroke="#ff6670" stroke-width="2"/>
+  <path d="M15 43l8-12 8 6 8-15" fill="none" stroke="#ff6570" stroke-width="1.5"/>
+  <text x="48" y="28" fill="#ff8991" font-size="8" letter-spacing="1">04 / STUDIES</text>
+  <text x="15" y="62" font-size="14" font-weight="bold">MARKET RESEARCH</text>
+  <text x="15" y="83" fill="#a99a9d" font-size="8">MARKETS · OBSERVATIONS</text>
+ </g>
+ <g transform="translate(20 710)">
+  <rect width="206" height="100" rx="3" fill="#09070a" stroke="#ff3548" stroke-width="1.5" filter="url(#archiveGlow)"/>
+  <path d="M0 18V0H38M168 0h38v18M0 82v18h38m130 0h38V82" fill="none" stroke="#ff6670" stroke-width="2"/>
+  <path d="M15 22h24v22H15zM20 27h14m-14 6h14m-14 6h9" fill="none" stroke="#ff6570"/>
+  <text x="48" y="28" fill="#ff8991" font-size="8" letter-spacing="1">05 / EXPERIMENTS</text>
+  <text x="15" y="62" font-size="15" font-weight="bold">LAB NOTES</text>
+  <text x="15" y="83" fill="#a99a9d" font-size="8">TESTS · FINDINGS</text>
+ </g>
+ <g transform="translate(238 710)">
+  <rect width="206" height="100" rx="3" fill="#09070a" stroke="#ff3548" stroke-width="1.5" filter="url(#archiveGlow)"/>
+  <path d="M0 18V0H38M168 0h38v18M0 82v18h38m130 0h38V82" fill="none" stroke="#ff6670" stroke-width="2"/>
+  <path d="M15 23h25v20H15zM20 28h15m-15 6h15" fill="none" stroke="#ff6570"/>
+  <text x="48" y="28" fill="#ff8991" font-size="8" letter-spacing="1">06 / INTERFACE</text>
+  <text x="15" y="62" font-size="15" font-weight="bold">WEB SYSTEMS</text>
+  <text x="15" y="83" fill="#a99a9d" font-size="8">DESIGN · FRONTEND</text>
+ </g>
+ <g transform="translate(456 710)">
+  <rect width="206" height="100" rx="3" fill="#09070a" stroke="#ff3548" stroke-width="1.5" filter="url(#archiveGlow)"/>
+  <path d="M0 18V0H38M168 0h38v18M0 82v18h38m130 0h38V82" fill="none" stroke="#ff6670" stroke-width="2"/>
+  <path d="M16 24h24v18H16zM20 29h16m-16 6h12" fill="none" stroke="#ff6570"/>
+  <text x="48" y="28" fill="#ff8991" font-size="8" letter-spacing="1">07 / BUILD HISTORY</text>
+  <text x="15" y="62" font-size="15" font-weight="bold">PROJECT LOGS</text>
+  <text x="15" y="83" fill="#a99a9d" font-size="8">MILESTONES · CHANGES</text>
+ </g>
+ <g transform="translate(674 710)">
+  <rect width="206" height="100" rx="3" fill="#09070a" stroke="#ff3548" stroke-width="1.5" filter="url(#archiveGlow)"/>
+  <path d="M0 18V0H38M168 0h38v18M0 82v18h38m130 0h38V82" fill="none" stroke="#ff6670" stroke-width="2"/>
+  <path d="M15 23h24v21H15zM20 28h14m-14 6h14m-14 6h9" fill="none" stroke="#ff6570"/>
+  <text x="48" y="28" fill="#ff8991" font-size="8" letter-spacing="1">08 / REFERENCES</text>
+  <text x="15" y="62" font-size="14" font-weight="bold">REFERENCE LIBRARY</text>
+  <text x="15" y="83" fill="#a99a9d" font-size="8">CONCEPTS · DOCUMENTS</text>
+ </g>
+</g>
 </svg></div></section>
 
-<section class="archive-collections" aria-label="Archive collections">
- <article class="archive-box"><small>01 / AI SYSTEMS</small><h2>PRIM AI</h2><p>Local intelligence, model notes, architecture and development records.</p></article>
- <article class="archive-box"><small>02 / LINUX WORKSPACE</small><h2>LINUX WORKSPACE</h2><p>Ubuntu setup, system configuration, tools and technical notes.</p></article>
- <article class="archive-box"><small>03 / MOBILE SYSTEMS</small><h2>ANDROID DEVELOPMENT</h2><p>Mobile app planning, implementation notes and platform research.</p></article>
- <article class="archive-box"><small>04 / MARKET STUDIES</small><h2>MARKET RESEARCH</h2><p>Market observations, study notes and research frameworks.</p></article>
- <article class="archive-box"><small>05 / EXPERIMENTS</small><h2>LAB NOTES</h2><p>Experiments, tests, findings and ongoing investigations.</p></article>
- <article class="archive-box"><small>06 / INTERFACE DESIGN</small><h2>WEB SYSTEMS</h2><p>Web development, interface design and frontend documentation.</p></article>
- <article class="archive-box"><small>07 / BUILD HISTORY</small><h2>PROJECT LOGS</h2><p>Milestones, changes, decisions and project progress records.</p></article>
- <article class="archive-box"><small>08 / REFERENCE DESK</small><h2>REFERENCE LIBRARY</h2><p>Useful concepts, technical references and collected documentation.</p></article>
-</section>
+
 </div>
 </body>
 </html>
