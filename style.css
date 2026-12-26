@@ -162,3 +162,91 @@ body.vision-mode .prim-heart-frame {
 @media(max-width:600px) {
   body.vision-mode .prim-heart-frame { width:300px;height:300px; }
 }
+
+
+/* PRIMFLO — expanded HEART centerpiece and deeper atmospheric backdrop */
+html, body { background-color:#06070a !important; }
+body.vision-mode {
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 42%,rgba(112,13,26,.28),transparent 72%),
+    radial-gradient(ellipse 38% 48% at 8% 82%,rgba(74,10,22,.20),transparent 72%),
+    radial-gradient(ellipse 42% 48% at 94% 18%,rgba(92,13,27,.16),transparent 72%),
+    linear-gradient(132deg,#06070a 0%,#100b10 48%,#08090d 100%) !important;
+  background-attachment:fixed !important;
+}
+body.vision-mode:before {
+  opacity:.72;
+  background:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+    radial-gradient(ellipse at center,rgba(255,40,55,.07),transparent 68%) !important;
+  background-size:56px 56px,56px 56px,auto !important;
+}
+body.vision-mode:after {
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 50% 48%,transparent 25%,rgba(0,0,0,.18) 70%,rgba(0,0,0,.62) 100%),
+    linear-gradient(115deg,transparent 0 47%,rgba(255,45,58,.025) 50%,transparent 53%);
+}
+body.vision-mode .vision-backdrop {
+  inset:-4vh -8vw;
+  background:
+    radial-gradient(ellipse at 50% 46%,rgba(142,15,32,.22),transparent 48%),
+    radial-gradient(ellipse at 18% 18%,rgba(88,14,28,.13),transparent 36%),
+    radial-gradient(ellipse at 86% 86%,rgba(100,12,25,.15),transparent 40%),
+    linear-gradient(140deg,#08090d 0%,#100b11 50%,#07080b 100%) !important;
+}
+body.vision-mode .vision-backdrop:after {
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse at center,black 8%,transparent 88%);
+}
+body.vision-mode .vision-wave { opacity:.13; }
+body.vision-mode .wave-two { opacity:.075; }
+body.vision-mode .vision-layout {
+  grid-template-columns:minmax(180px,1fr) minmax(500px,2fr) minmax(180px,1fr);
+  min-height:570px;
+  gap:24px;
+}
+body.vision-mode .vision-core {
+  height:550px;
+  min-width:0;
+}
+body.vision-mode .prim-heart-frame {
+  width:min(100%,520px);
+  height:520px;
+  transform:scale(1.04);
+  transform-origin:center;
+}
+body.vision-mode .vision-rings { width:440px;height:440px; }
+body.vision-mode .vision-particles { width:500px;height:500px; }
+body.vision-mode .vision-core:before {
+  width:440px;height:440px;
+  background:radial-gradient(circle,rgba(255,25,43,.48),rgba(175,15,35,.22) 38%,rgba(90,8,22,.08) 62%,transparent 74%);
+  filter:blur(42px);
+}
+body.vision-mode .vision-core-status { bottom:2px; }
+@media(max-width:1050px) {
+  body.vision-mode .vision-layout { grid-template-columns:minmax(155px,.8fr) minmax(390px,1.5fr); }
+  body.vision-mode .vision-core { height:470px; }
+  body.vision-mode .prim-heart-frame { width:440px;height:440px; }
+  body.vision-mode .vision-rings { width:380px;height:380px; }
+  body.vision-mode .vision-particles { width:430px;height:430px; }
+}
+@media(max-width:850px) {
+  body.vision-mode .vision-layout { grid-template-columns:minmax(145px,.8fr) minmax(340px,1.3fr); }
+  body.vision-mode .vision-core { height:430px; }
+  body.vision-mode .prim-heart-frame { width:400px;height:400px; }
+  body.vision-mode .vision-rings { width:350px;height:350px; }
+  body.vision-mode .vision-particles { width:390px;height:390px; }
+}
+@media(max-width:600px) {
+  body.vision-mode .vision-layout { display:flex;flex-direction:column;gap:12px; }
+  body.vision-mode .vision-core { height:390px;width:100%; }
+  body.vision-mode .prim-heart-frame { width:370px;height:370px;max-width:100%;transform:none; }
+  body.vision-mode .vision-rings { width:330px;height:330px;max-width:90vw;max-height:90vw; }
+  body.vision-mode .vision-particles { width:360px;height:360px;max-width:98vw;max-height:98vw; }
+  body.vision-mode .vision-core:before { width:320px;height:320px; }
+}
