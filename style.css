@@ -495,3 +495,33 @@ body.vision-mode iframe.prim-heart-frame {
 }
 
 
+
+
+/* Crimson neon identity and command terminal */
+body.vision-mode .prim-wordmark,
+body.vision-mode .vision-brand strong {
+  color:#fff0f0;
+  text-shadow:0 0 4px rgba(255,65,75,.95),0 0 11px rgba(255,35,50,.85),0 0 25px rgba(255,20,38,.55),0 0 42px rgba(255,20,38,.28);
+}
+body.vision-mode .prim-wordmark span,
+body.vision-mode .vision-brand strong span {
+  color:#ff3548;
+  text-shadow:0 0 5px #ff3548,0 0 14px #ff3548,0 0 28px rgba(255,40,60,.9);
+}
+body.vision-mode #visionCommandForm {
+  border:1px solid rgba(255,53,72,.9);
+  box-shadow:0 0 5px rgba(255,53,72,.55),inset 0 0 9px rgba(255,30,48,.13),0 0 18px rgba(255,30,48,.22);
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+body.vision-mode #visionCommandForm:focus-within {
+  border-color:#ff7782;
+  box-shadow:0 0 7px #ff3548,0 0 22px rgba(255,35,55,.55),inset 0 0 12px rgba(255,30,48,.2);
+}
+body.vision-mode #visionCommandForm .vision-mic,
+body.vision-mode #visionCommandForm button {
+  color:#ff5361;
+  text-shadow:0 0 7px #ff3548,0 0 15px rgba(255,35,55,.8);
+}
+body.vision-mode #visionCommandForm input:focus {
+  text-shadow:0 0 7px rgba(255,210,214,.3);
+}
