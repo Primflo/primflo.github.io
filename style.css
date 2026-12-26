@@ -495,43 +495,41 @@ body.vision-mode iframe.prim-heart-frame {
 }
 
 
-/* PRIM neon interface accents — black background, restrained crimson glow */
-body.vision-mode .prim-header,
-body.vision-mode .vision-head,
-body.vision-mode .vision-bottom { border-color:rgba(255,48,55,.42); }
-body.vision-mode .prim-wordmark,
-body.vision-mode .vision-brand strong { text-shadow:0 0 8px rgba(255,45,55,.55),0 0 22px rgba(255,25,35,.25); }
-body.vision-mode .prim-online i,
-body.vision-mode .vision-core-status i {
-  box-shadow:0 0 5px #ff3038,0 0 13px #ff3038,0 0 24px rgba(255,48,56,.65);
+/* Knowledge Archive graphical navigation tile */
+.knowledge-launch {
+  display:grid;
+  grid-template-columns:54px 1fr 18px;
+  align-items:center;
+  gap:13px;
+  margin:12px 12px 14px;
+  padding:13px;
+  min-height:78px;
+  border:1px solid #ffffff20;
+  background:linear-gradient(120deg,#111114,#08080a);
+  color:#e8e2e2;
+  text-decoration:none;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
 }
-body.vision-mode .vision-transcript,
-body.vision-mode .vision-system {
-  border-color:rgba(255,48,55,.48);
-  box-shadow:0 0 0 1px rgba(255,48,55,.05),0 0 18px rgba(255,25,35,.10),inset 0 0 22px rgba(255,25,35,.035);
+.knowledge-launch:hover {
+  background:linear-gradient(120deg,#171316,#0b0a0c);
+  border-color:#ffffff50;
+  transform:translateY(-2px);
 }
-body.vision-mode .vision-card-title { text-shadow:0 0 9px rgba(255,70,75,.35); }
-body.vision-mode .prim-module {
-  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease;
+.knowledge-graphic {
+  width:50px;height:50px;position:relative;display:grid;place-items:center;
+  border:1px solid #ffffff2b;background:#0b0b0d;color:#c8c0c0;
 }
-body.vision-mode .prim-module:hover {
-  background:rgba(255,35,45,.075);
-  border-color:rgba(255,48,55,.35);
-  box-shadow:inset 2px 0 #ff3038,0 0 16px rgba(255,35,45,.12);
+.knowledge-graphic:before,.knowledge-graphic:after {
+  content:"";position:absolute;width:23px;height:28px;border:1px solid #a99b9d;
+  background:#111114;
 }
-body.vision-mode #visionCommandForm {
-  border-color:rgba(255,48,55,.62);
-  box-shadow:0 0 12px rgba(255,35,45,.10),inset 0 0 14px rgba(255,35,45,.035);
-}
-body.vision-mode #visionCommandForm:focus-within {
-  border-color:#ff555b;
-  box-shadow:0 0 7px #ff303855,0 0 22px rgba(255,35,45,.18);
-}
-body.vision-mode .vision-links a:hover {
-  color:#ff777b;
-  text-shadow:0 0 8px #ff3038,0 0 16px rgba(255,48,56,.55);
-}
-@media(prefers-reduced-motion:no-preference) {
-  body.vision-mode .prim-online i { animation:primNeonBlink 2.8s ease-in-out infinite; }
-  @keyframes primNeonBlink { 0%,100%{opacity:.75}50%{opacity:1} }
+.knowledge-graphic:before { transform:translate(-4px,-3px); }
+.knowledge-graphic:after { transform:translate(3px,3px);background:transparent; }
+.knowledge-graphic span { position:relative;z-index:1;font:600 18px var(--display);color:#eee; }
+.knowledge-copy small { display:block;color:#888083;font-size:7px;letter-spacing:1.2px;margin-bottom:5px; }
+.knowledge-copy b { display:block;font:600 15px var(--display);letter-spacing:1px; }
+.knowledge-copy em { display:block;margin-top:4px;color:#898184;font-size:8px;font-style:normal; }
+.knowledge-arrow { color:#aaa1a2;font-size:15px; }
+@media(max-width:850px) {
+  body.vision-mode .knowledge-launch { width:calc(100% - 24px); }
 }
