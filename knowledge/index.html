@@ -17,6 +17,18 @@ a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-
 .hero{padding:48px 0 30px;border:0}.archive-art{width:100%;max-width:1100px;margin:28px auto 0;border:1px solid #ffffff22;background:#08080a;overflow:hidden;box-shadow:0 0 28px #3a090f22}.archive-art svg{display:block;width:100%;height:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-bottom:38px}.entry{position:relative;min-height:165px;padding:20px;background:linear-gradient(145deg,#0d0b0e,#050506);border:1px solid #ffffff1c;transition:.2s ease;overflow:hidden}.entry:before{content:"";position:absolute;top:0;left:0;width:52px;height:1px;background:#777}.entry:hover{border-color:#777;transform:translateY(-2px)}.tag{color:#aaa;font-size:8px;letter-spacing:1.5px}.entry h2{font:600 22px var(--display);letter-spacing:1px;margin:11px 0 7px}.entry p{color:#9d9294;line-height:1.7;font-size:10px;margin:0 0 16px}.entry a{color:#c8bfc0;font-size:9px;letter-spacing:1px}.entry a:hover{color:#fff}.empty{display:none;color:var(--muted);padding:25px 0}.foot{border-top:1px solid #ffffff16;padding:18px 0 24px;display:flex;justify-content:space-between;color:#71696b;font-size:8px;letter-spacing:1px}
 @media(max-width:650px){.shell{padding:0 10px}.hero{padding-top:35px}.top{height:60px}.archive-art{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Archive collection boxes — crimson neon circuit treatment */
+.archive-collections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:28px 0 42px}
+.archive-box{position:relative;min-height:132px;padding:18px 16px;background:linear-gradient(145deg,#10090d,#050507);border:1px solid #ff302866;box-shadow:inset 0 0 18px #ff20200b,0 0 12px #ff202018;overflow:hidden;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.archive-box:before{content:"";position:absolute;left:0;top:0;width:58px;height:2px;background:#ff3548;box-shadow:0 0 8px #ff3548,0 0 18px #ff3548}
+.archive-box:after{content:"";position:absolute;right:12px;top:12px;width:7px;height:7px;border:1px solid #ff5361;border-radius:50%;box-shadow:0 0 8px #ff3548}
+.archive-box:hover{transform:translateY(-3px);border-color:#ff5361;box-shadow:inset 0 0 22px #ff202014,0 0 20px #ff202044}
+.archive-box small{display:block;color:#ff777f;font-size:8px;letter-spacing:1.5px;margin-bottom:13px}
+.archive-box h2{font:600 20px var(--display);letter-spacing:1px;margin:0 0 7px;color:#f2e9ea}
+.archive-box p{font-size:9px;line-height:1.6;color:#98898c;margin:0}
+@media(max-width:900px){.archive-collections{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.archive-collections{grid-template-columns:1fr;gap:10px}.archive-box{min-height:108px}}
 </style>
 </head>
 <body>
@@ -41,6 +53,7 @@ a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-
  <path d="M360 280c35-75 92-88 145-30 55-58 112-45 145 30l-16 115c-48-34-89-38-129-4-42-34-83-30-129 4z" fill="#100b0e" stroke-width="4"/>
  <path d="M505 250v144M365 290c42-39 86-42 130-4m-124 20c40-32 80-34 119-2m-113 20c36-26 72-27 107-1m-101 20c31-20 63-20 94-1m-87 20c26-14 53-14 79-1m40-56c42-39 86-42 130-4m-124 20c40-32 80-34 119-2m-113 20c36-26 72-27 107-1m-101 20c31-20 63-20 94-1m-87 20c26-14 53-14 79-1" stroke-width="1.5" stroke-opacity=".8"/>
  <path d="M475 400q30 20 60 0q-30-26-60 0z" fill="#a52230"/>
+ <text x="505" y="365" text-anchor="middle" fill="#fff0f1" font-family="monospace" font-size="15" font-weight="700" letter-spacing="3" filter="url(#archiveGlow)">KNOWLEDGE</text>
  <path d="M355 380l-55 45v70l55 30m300-145 55 45v70l-55 30" />
  <path d="M155 185l90 0 50 45v35H155zM665 150h105v110H665zM100 405h120v70H100zM700 405h120v70H700z" stroke-opacity=".75"/>
  <path d="M175 205h90m-90 12h90m-90 12h90m-90 12h90M685 175h65m-65 15h65m-65 15h65m-65 15h65" stroke-width="1.4"/>
@@ -109,6 +122,17 @@ a{color:inherit;text-decoration:none}.brand{font:700 20px var(--display);letter-
  </g>
 </g>
 </svg></div></section>
+
+<section class="archive-collections" aria-label="Archive collections">
+ <article class="archive-box"><small>01 / AI SYSTEMS</small><h2>PRIM AI</h2><p>Local intelligence, model notes, architecture and development records.</p></article>
+ <article class="archive-box"><small>02 / LINUX WORKSPACE</small><h2>LINUX WORKSPACE</h2><p>Ubuntu setup, system configuration, tools and technical notes.</p></article>
+ <article class="archive-box"><small>03 / MOBILE SYSTEMS</small><h2>ANDROID DEVELOPMENT</h2><p>Mobile app planning, implementation notes and platform research.</p></article>
+ <article class="archive-box"><small>04 / MARKET STUDIES</small><h2>MARKET RESEARCH</h2><p>Market observations, study notes and research frameworks.</p></article>
+ <article class="archive-box"><small>05 / EXPERIMENTS</small><h2>LAB NOTES</h2><p>Experiments, tests, findings and ongoing investigations.</p></article>
+ <article class="archive-box"><small>06 / INTERFACE DESIGN</small><h2>WEB SYSTEMS</h2><p>Web development, interface design and frontend documentation.</p></article>
+ <article class="archive-box"><small>07 / BUILD HISTORY</small><h2>PROJECT LOGS</h2><p>Milestones, changes, decisions and project progress records.</p></article>
+ <article class="archive-box"><small>08 / REFERENCE DESK</small><h2>REFERENCE LIBRARY</h2><p>Useful concepts, technical references and collected documentation.</p></article>
+</section>
 </div>
 </body>
 </html>
