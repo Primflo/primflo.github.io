@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BACKTEST // PRITAM</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#10141c;--line:#27303d;--muted:#8c98a9;--text:#e8edf5;--red:#ff4654;--cyan:#66d9ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17202b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+main{max-width:1100px;margin:auto;padding:34px 22px 70px}.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;letter-spacing:.12em}
+a{color:var(--cyan);text-decoration:none}a:hover{color:white}.eyebrow{margin-top:70px;color:var(--red);letter-spacing:.2em;font-size:12px}h1{font-size:clamp(42px,9vw,82px);line-height:1;margin:12px 0 20px;letter-spacing:-.07em}h1 span{color:var(--red)}.intro{max-width:720px;color:#aeb8c7;font-family:system-ui,sans-serif;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin-top:34px}.card{background:linear-gradient(145deg,#121823,#0d1118);border:1px solid var(--line);padding:20px;min-height:145px}.card small{color:var(--red);letter-spacing:.15em}.card h2{font-size:17px;margin:10px 0}.card p{color:var(--muted);font:14px/1.55 system-ui,sans-serif;margin:0}
+section{margin-top:42px;border-top:1px solid var(--line);padding-top:24px}h3{font-size:13px;letter-spacing:.15em;color:var(--cyan)}.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.spec{padding:12px 14px;border:1px solid var(--line);color:#c5ceda}.spec b{display:block;color:white;font-size:12px}.status{display:inline-block;border:1px solid #695b2c;color:#e9cc78;padding:4px 9px;font-size:11px;letter-spacing:.1em}.foot{margin-top:55px;color:#687486;font-size:11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style></head>
+<body><main>
+<div class="top"><a href="../">← PRITAM / TRADING</a><span>RESEARCH MODULE // 04.01</span></div>
+<div class="eyebrow">SYSTEM / HISTORICAL MARKET RESEARCH</div>
+<h1>BACK<span>TEST.</span></h1>
+<p class="intro">A reproducible research workspace for testing one Opening Range Breakout (ORB) model against the historical market data available in the connected Google Drive. Research first. No live execution.</p>
+<p><span class="status">DATA INVENTORY PENDING — COLAB DRIVE AUTHORIZATION</span></p>
+<div class="grid">
+<article class="card"><small>01 / STRATEGY</small><h2>Opening Range Breakout</h2><p>30-minute New York opening range, 1-minute close-based breakout, FVG retest and directional confirmation close.</p></article>
+<article class="card"><small>02 / UNIVERSE</small><h2>Multi-market dataset</h2><p>Available index, metal, energy and forex symbols, plus NDAQ only where historical data exists.</p></article>
+<article class="card"><small>03 / PIPELINE</small><h2>Colab + Drive</h2><p>Drive inventory, OHLC validation, timestamp normalization, staging and reproducible research outputs.</p></article>
+<article class="card"><small>04 / RESULTS</small><h2>Evidence before conclusions</h2><p>Trade logs, data-quality reports, parameter comparisons and out-of-sample evaluation. No assumed performance.</p></article>
+</div>
+<section><h3>BASELINE MODEL // CONFIRMED RULES</h3><div class="specs">
+<div class="spec"><b>SESSION TIMEZONE</b>America/New_York</div><div class="spec"><b>OPENING RANGE</b>09:30–10:00</div><div class="spec"><b>BAR SIZE</b>1 minute</div><div class="spec"><b>BREAKOUT</b>Candle close beyond OR high/low</div><div class="spec"><b>RETEST</b>Nearest causal FVG</div><div class="spec"><b>CONFIRMATION</b>1m close back in breakout direction</div>
+</div></section>
+<section><h3>WORKSPACE MAP</h3><div class="specs">
+<div class="spec"><b>DATA</b><a href="data/">Data inventory & validation →</a></div><div class="spec"><b>NOTEBOOKS</b><a href="notebooks/">Colab workflow →</a></div><div class="spec"><b>RESEARCH SPEC</b><a href="README.md">Project rules & assumptions →</a></div>
+</div></section>
+<div class="foot"><span>PRITAM // BACKTEST RESEARCH</span><a href="../">RETURN TO TRADING ↗</a></div>
+</main></body></html>
