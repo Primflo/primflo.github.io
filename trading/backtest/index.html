@@ -15,16 +15,16 @@ section{margin-top:42px;border-top:1px solid var(--line);padding-top:24px}h3{fon
 <div class="top"><a href="../">← PRITAM / TRADING</a><span>RESEARCH MODULE // 04.01</span></div>
 <div class="eyebrow">SYSTEM / HISTORICAL MARKET RESEARCH</div>
 <h1>BACK<span>TEST.</span></h1>
-<p class="intro">A reproducible research workspace for testing one Opening Range Breakout (ORB) model against the historical market data available in the connected Google Drive. Research first. No live execution.</p>
-<p><span class="status">DATA INVENTORY PENDING — COLAB DRIVE AUTHORIZATION</span></p>
+<p class="intro">A data-first research workspace. Your Google Drive's actual historical files determine which instruments, sessions, timeframes and ORB variations can be tested. The current ORB is only a benchmark; strategy changes must be supported by validated backtests.</p>
+<p><span class="status">REAL DRIVE DATA REQUIRED — INVENTORY FIRST</span></p>
 <div class="grid">
-<article class="card"><small>01 / STRATEGY</small><h2>Opening Range Breakout</h2><p>30-minute New York opening range, 1-minute close-based breakout, FVG retest and directional confirmation close.</p></article>
+<article class="card"><small>01 / STRATEGY</small><h2>Opening Range Breakout</h2><p>Provisional benchmark only. Adapt opening range, session, breakout, FVG and exits after auditing the actual Drive data.</p></article>
 <article class="card"><small>02 / UNIVERSE</small><h2>Multi-market dataset</h2><p>Available index, metal, energy and forex symbols, plus NDAQ only where historical data exists.</p></article>
 <article class="card"><small>03 / PIPELINE</small><h2>Colab + Drive</h2><p>Drive inventory, OHLC validation, timestamp normalization, staging and reproducible research outputs.</p></article>
 <article class="card"><small>04 / RESULTS</small><h2>Evidence before conclusions</h2><p>Trade logs, data-quality reports, parameter comparisons and out-of-sample evaluation. No assumed performance.</p></article>
 </div>
-<section><h3>BASELINE MODEL // CONFIRMED RULES</h3><div class="specs">
-<div class="spec"><b>SESSION TIMEZONE</b>America/New_York</div><div class="spec"><b>OPENING RANGE</b>09:30–10:00</div><div class="spec"><b>BAR SIZE</b>1 minute</div><div class="spec"><b>BREAKOUT</b>Candle close beyond OR high/low</div><div class="spec"><b>RETEST</b>Nearest causal FVG</div><div class="spec"><b>CONFIRMATION</b>1m close back in breakout direction</div>
+<section><h3>BASELINE MODEL // PROVISIONAL — DATA-LED REVISION</h3><div class="specs">
+<div class="spec"><b>SESSION TIMEZONE</b>America/New_York</div><div class="spec"><b>OPENING RANGE</b>Provisional: 09:30–10:00</div><div class="spec"><b>BAR SIZE</b>1 minute</div><div class="spec"><b>BREAKOUT</b>Candle close beyond OR high/low</div><div class="spec"><b>RETEST</b>Nearest causal FVG</div><div class="spec"><b>CONFIRMATION</b>1m close back in breakout direction</div>
 </div></section>
 <section><h3>WORKSPACE MAP</h3><div class="specs">
 <div class="spec"><b>DATA</b><a href="data/">Data inventory & validation →</a></div><div class="spec"><b>NOTEBOOKS</b><a href="notebooks/">Colab workflow →</a></div><div class="spec"><b>RESEARCH SPEC</b><a href="README.md">Project rules & assumptions →</a></div>
